@@ -130,6 +130,10 @@ h3.role{font-size:inherit;line-height:inherit;letter-spacing:inherit}
 .block.contact{margin-top:var(--sec);padding-bottom:calc(var(--sec) * 1.5)}
 .block.contact + .foot,.block.contact ~ .foot{padding-top:calc(var(--sec) / 2)}
 .block.contact.contact-tight{margin-top:0}
+/* Zwischenüberschrift in der Fallliste (Zeile mit # in REIHENFOLGE) */
+.block.grp{border-top:0;padding-top:0;margin-top:var(--sec)}
+.block.grp .note{margin:0}
+.block.grp + .block{margin-top:var(--tp)}
 
 /* ============ Navigation: aktuelle Seite ============ */
 .top nav a[aria-current="page"]{color:var(--ink)}

@@ -8,7 +8,9 @@ const INTRO = [
 /* ============ Daten: Cases ============
    images: Pfade unter /cases/<id>/ (jpg, webp oder mp4). Leer = grauer Platzhalter.
    Ordner auf deinem Rechner: smartways=SmartWay, reisacher=Reisacher, eintracht=Eintracht Frankfurt,
-   auris=Soundbar-Samsung, games=BlackFriday, emojis=LoE-Samsung, cosmos=cosmos, amg=AMG */
+   auris=Soundbar-Samsung, games=BlackFriday, cosmos=cosmos, amg=AMG, ecommerce=Samsung E-Commerce */
+/* Bilder: images:img("reisacher","01.jpg","02.mp4") lädt cases/reisacher/01.jpg und cases/reisacher/02.mp4 */
+const img = (id, ...files) => files.map(f => "cases/" + id + "/" + f);
 const CASES = {
   reisacher:{name:"Aufbereiter Portal", client:"Reisacher GmbH<br>Garage51 GmbH<br>2025–2026",
     lead1:"Ein Portal ersetzt Papier-Checklisten und zeigt Reisacher die Auslastung von 8 Standorten live.",
@@ -25,6 +27,14 @@ const CASES = {
     result:"QR-Code an der Anmeldung scannen, gehen, per Push zurückgeholt werden, sobald man dran ist. Es wird nichts gespeichert, also gibt es nichts zu schützen. Grundlage: mehr als 40 Interviews mit der Zielgruppe.",
     metrics:[["0", "persönliche Daten nötig"], ["40+", "User Interviews"], ["3", "Plattformen: App, Web-App, Website"]],
     note:"SaaS · Produkt · Service Design · Behavioral Design", images:[]},
+
+  ecommerce:{name:"Samsung E-Commerce", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2021–2024",
+    lead1:"Samsung.de verkauft über ein Designsystem: Buy-Prozess, Trade-in, Tarifseiten und Favoriten greifen ineinander.",
+    lead2:"Ich habe als Senior UX Designer und später als Head of UX Komponenten, Abläufe und Tests mitgestaltet.",
+    body:"Im Cheil-Team habe ich die Buy-Komponenten und das Designsystem in Figma gepflegt, den Trade-in-Flow und die Tarifseiten gestaltet und den Buy-Prozess samt Funnel mit Analyse und A/B-Tests optimiert. Die Favoriten-Komponente speichert ohne Login über Cookies. Dazu kamen Launch-Events und Gamification-Module für die Black-Friday-Plattform.",
+    result:"",
+    metrics:[["Trade-in", "Flow und Tarifseiten"], ["Figma", "Designsystem mit Buy-Komponenten"], ["A/B", "Tests für Buy-Prozess und Funnel"]],
+    note:"E-Commerce · Designsystem · Funnel-Optimierung · A/B-Tests", images:[]},
 
   cosmos:{name:"cosmos", client:"cosmos GmbH<br>Inhouse<br>2025",
     lead1:"cosmos zeigt Geschäftsführern live, ob ihre Maßnahmen die Unternehmensziele erreichen.",
@@ -74,23 +84,35 @@ const CASES = {
     metrics:[["1 Mio.", "Downloads in 2 Wochen"], ["+240 %", "Mitglieder-Registrierung"], ["+130 %", "Nutzungszeit"]],
     note:"Mobile App · Customer Journey · UI Design", images:[]},
 
-  emojis:{name:"Land of Emojis", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2017",
-    lead1:"Aus einem Selfie wird ein Emoji-Set, aus allen Emojis eine Projektion auf dem Brandenburger Tor.",
-    lead2:"Ich war Art Director der App und aller digitalen Touchpoints, von der Landingpage bis zur Projektion.",
-    body:"2017 standen Vielfalt und Zusammenhalt in Europa unter Druck. Die App macht aus einem Selfie ein persönliches Emoji-Set. Start war eine Anzeige in der BILD, dazu kamen interaktive Displays in Berlin. Am Tag der Deutschen Einheit zeigte eine Live-Projektion alle Emojis auf dem Brandenburger Tor, einer Fläche, die für Marken sonst gesperrt ist. Ich habe den Look and Feel von der Landingpage bis zur LED-Wand geführt.",
-    result:"67 Millionen Medienkontakte, über 220.000 erstellte Emojis, nach Angaben von Cheil die bisher erfolgreichste Markenaktivierung von Samsung Deutschland. Dazu Red Dot Best of the Best 2018 (Lifestyle App), 3× Gold und der Grand Prix Digital beim Cristal Festival, der erste Grand Prix für Samsung Deutschland.",
-    metrics:[["Red Dot", "Best of the Best 2018"], ["3× Gold", "Cristal Festival"], ["ca. 50", "Emotionen pro Emoji-Set"]],
-    note:"Mobile App · Kampagne · Art Direction · UI", images:[]}
 };
 
-/* ============ Daten: Link-Profile (?f=plattform) ============ */
+/* ============ REIHENFOLGE der Startseite ============
+   Hier ändern, sonst nirgends. Eine Zeile verschieben = der Case wandert samt Text, Kennzahlen und Bildern.
+   // vor einer Zeile blendet den Case aus (Daten bleiben erhalten).
+   Zeilen mit "#" sind Zwischenüberschriften: "# Titel | Zusatz".
+   Logik: erst die drei Arbeiten mit der größten Wirkung, danach alle weiteren nach Startjahr, neueste zuerst. */
+const REIHENFOLGE = [
+  "reisacher",     // 2025–2026  Plattform, KI, Prozess
+  "amg",           // 2018–2019  Premium-Marke, Konfigurator
+  "ecommerce",     // 2021–2024  Plattform, Designsystem
+  "# Weitere Arbeiten | Neueste zuerst",
+  "cosmos",        // 2025
+  "ben",           // seit 2024
+  "auris",         // 2023–2024
+  "games",         // 2022–2025
+  "smartways",     // 2019–2023
+  "eintracht",     // 2019–2023
+];
+
+/* ============ Daten: Link-Profile (?f=plattform) ============
+   Jedes Profil zeigt eine eigene Auswahl in eigener Reihenfolge. "alle" ist die Startseite. */
 const PROFILES = {
-  alle:{h1:"Customer Experience & Innovation Lead", cases:["reisacher","ben","cosmos","auris","games","amg","smartways","eintracht","emojis"]},
-  plattform:{h1:"Plattformen, die Teams jeden Tag benutzen.", cases:["smartways","reisacher","ben","cosmos"]},
-  mobile:{h1:"Apps, die man auch zum zweiten Mal öffnet.", cases:["eintracht","emojis","ben","reisacher"]},
-  retail:{h1:"Erlebnisse am Regal, die Kaufabsicht messen.", cases:["auris","games","smartways"]},
-  marke:{h1:"Ideen, die Preise gewinnen und verkaufen.", cases:["amg","emojis","games"]},
-  mittelstand:{h1:"Abläufe, die Geld sparen, bevor es jemand sieht.", cases:["reisacher","ben","smartways","cosmos"]}
+  alle:{h1:"Customer Experience & Innovation Lead", cases:REIHENFOLGE},
+  plattform:{h1:"Plattformen, die Teams jeden Tag benutzen.", cases:["reisacher","ecommerce","cosmos","ben","smartways"]},
+  mobile:{h1:"Apps, die man auch zum zweiten Mal öffnet.", cases:["eintracht","ben","reisacher"]},
+  retail:{h1:"Erlebnisse am Regal, die Kaufabsicht messen.", cases:["auris","games","ecommerce"]},
+  marke:{h1:"Ideen, die Preise gewinnen und verkaufen.", cases:["amg","games","ecommerce"]},
+  mittelstand:{h1:"Abläufe, die Geld sparen, bevor es jemand sieht.", cases:["reisacher","ben","cosmos","smartways"]}
 };
 
 /* ============ Rendering ============ */
@@ -111,7 +133,7 @@ function slideHTML(src, alt){
   return `<figure class="slide"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></figure>`;
 }
 
-function caseHTML(id, i){
+function caseHTML(id, first){
   const c = CASES[id];
   const slides = (c.images.length ? c.images.map((s,k)=>slideHTML(s, `${c.name}, Bild ${k+1}`)) : [0,1,2].map(()=>'<figure class="slide" aria-hidden="true"></figure>')).join("");
   const count = c.images.length || 3;
@@ -119,7 +141,7 @@ function caseHTML(id, i){
   const parts = c.note.split(". ");
   const tags = parts[0].split(" · ").map(t=>`<li>${t}</li>`).join("");
   const metrics = c.metrics.map(m=>`<div class="metric"><b>${nb(m[0])}</b><span>${m[1]}</span></div>`).join("");
-  return `<article class="block" ${i===0?'id="arbeiten"':''} data-case="${id}">
+  return `<article class="block" ${first?'id="arbeiten"':''} data-case="${id}">
     <div class="label"><b>${c.name}</b><br>${c.client}</div>
     <div class="main">
       <div class="stack">
@@ -141,6 +163,18 @@ function caseHTML(id, i){
       </div>
     </div>
   </article>`;
+}
+
+function groupHTML(spec){
+  const [t, n] = spec.slice(1).split("|").map(x=>x.trim());
+  return `<div class="block grp"><div class="label">${t}</div><div class="main"><p class="note">${n||""}</p></div></div>`;
+}
+function listHTML(ids){
+  let first = true;
+  return ids.map(id => {
+    if(id.charAt(0) === "#") return groupHTML(id);
+    const h = caseHTML(id, first); first = false; return h;
+  }).join("");
 }
 
 /* ============ Slider: Feder-Physik, Mausziehen, Gummiband ============
@@ -296,7 +330,7 @@ function render(){
   });
   $("intro").innerHTML = INTRO.map(t=>`<p>${t}</p>`).join("");
   $("intro-note").innerHTML = INTRO_NOTE;
-  $("cases").innerHTML = p.cases.map(caseHTML).join("");
+  $("cases").innerHTML = listHTML(p.cases);
   measure();
   document.querySelectorAll(".slider").forEach(initSlider);
 }
