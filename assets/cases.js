@@ -68,11 +68,11 @@ const CASES = {
 
   eintracht:{name:"mainaqila App", client:"Eintracht Frankfurt<br>Cheil Germany GmbH<br>2019–2023",
     lead1:"Tickets, Fanshop und mobiles Bezahlen in einer App: Eintracht Frankfurt holte eine Million Downloads in zwei Wochen.",
-    lead2:"Ich habe Strategie, Customer Journey im Stadion und UI mitgestaltet.",
+    lead2:"Ich habe das UI Design gestaltet und die Customer Journey im Stadion erarbeitet.",
     body:"Fans erleben ihren Verein im Stadion, im Shop und beim Ticketkauf, und jeder Weg lief getrennt. Ich habe die Herleitung in Workshops im Stadion mit den Projektverantwortlichen besprochen, die Customer Journey im Stadion als Entscheidungsgrundlage ausgearbeitet und das Core-Team von Sketch auf Figma umgestellt.",
     result:"Die App holte in zwei Wochen eine Million Downloads und Platz 1 im Store, die Mitgliederregistrierungen stiegen um 240 Prozent, die Nutzungszeit um 130 Prozent. Das Team arbeitete danach in einer gemeinsamen Figma-Datei.",
     metrics:[["1 Mio.", "Downloads in 2 Wochen"], ["+240 %", "Mitglieder-Registrierung"], ["+130 %", "Nutzungszeit"]],
-    note:"Mobile App · Strategie · Customer Journey · UI", images:[]},
+    note:"Mobile App · Customer Journey · UI Design", images:[]},
 
   emojis:{name:"Land of Emojis", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2017",
     lead1:"Aus einem Selfie wird ein Emoji-Set, aus allen Emojis eine Projektion auf dem Brandenburger Tor.",
