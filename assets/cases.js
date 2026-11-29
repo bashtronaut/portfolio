@@ -11,6 +11,9 @@ const INTRO = [
    auris=Soundbar-Samsung, games=BlackFriday, cosmos=cosmos, amg=AMG, ecommerce=Samsung E-Commerce */
 /* Bilder: images:img("reisacher","01.jpg","02.mp4") lädt cases/reisacher/01.jpg und cases/reisacher/02.mp4 */
 const img = (id, ...files) => files.map(f => "cases/" + id + "/" + f);
+/* Bilder aus dem Figma-Export: shots("reisacher","01","02") nutzt cases/reisacher/01-1600.webp mit 01-1000.webp als kleinere Größe.
+   Reihenfolge der Nummern = Reihenfolge im Slider. */
+const shots = (id, ...nums) => nums.map(n => "cases/" + id + "/" + n + "-1600.webp");
 const CASES = {
   reisacher:{name:"Aufbereiter Portal", client:"Reisacher GmbH<br>Garage51 GmbH<br>2025–2026",
     lead1:"Ein Portal ersetzt Papier-Checklisten und zeigt Reisacher die Auslastung von 8 Standorten live.",
@@ -18,7 +21,7 @@ const CASES = {
     body:"Papier-Checklisten, Zeitarbeit, Sprachbarrieren und langsame Software liefen nebeneinander. Die Geschäftsführung sah Engpässe erst, wenn sie Geld kosteten. Nach Gesprächen mit Mechanikern und Management entstand ein Portal mit zwei Sichten: Live-Dashboards fürs Management, geführte Checklisten für die Werkstatt. Ein klickbarer Prototyp stand vor dem Bau. Ich habe das Portal in Figma gestaltet und mit KI schneller zu einem System ausgebaut. Von den Wireframes bis zum Einsatz an allen Standorten übergab ich Hand in Hand an die Entwicklung und begleitete die Umsetzung.",
     result:"Jedes Team sieht die Auslastung live, Aufträge laufen ohne Umwege, Fehler werden seltener. Die Geschäftsführung verschiebt Kapazitäten zwischen den Häusern. Rollout an allen 8 Standorten in 3 Monaten.",
     metrics:[["8", "Standorte"], ["6 Monate", "vom Papier zum Live-Cockpit"], ["2", "Plattformen: Web und iOS"]],
-    note:"Mittelstand · Head of UX / CX · Prozessdesign · KI-gestützt in Figma · Web und iOS", images:[]},
+    note:"Mittelstand · Head of UX / CX · Prozessdesign · KI-gestützt in Figma · Web und iOS", images:shots("reisacher","01","02","03","04","05","06","07","08")},
 
   ben:{name:"Ben App", client:"Ben App (eigenes Produkt)<br>Garage51 GmbH<br>seit 2024",
     lead1:"Ben schickt Wartende per Push zurück, wenn sie dran sind, ohne Konto und ohne persönliche Daten.",
@@ -26,7 +29,7 @@ const CASES = {
     body:"Volle Wartezimmer belasten Patienten und Personal. Bestehende Lösungen verlangen Telefonnummer, Konto oder App-Installation, das schafft Hürden und Datenschutzrisiken. Ben ist für jeden Dienstleister gebaut, bei dem Kunden warten. Das Konzept entwickelte ich mit den Gründern. Gespräche in Praxen und Krankenhäusern, Prototyp, MVP, App, Web-App, Website und Marke habe ich weitgehend allein umgesetzt.",
     result:"QR-Code an der Anmeldung scannen, gehen, per Push zurückgeholt werden, sobald man dran ist. Es wird nichts gespeichert, also gibt es nichts zu schützen. Grundlage: mehr als 40 Interviews mit der Zielgruppe.",
     metrics:[["0", "persönliche Daten nötig"], ["40+", "User Interviews"], ["3", "Plattformen: App, Web-App, Website"]],
-    note:"SaaS · Produkt · Service Design · Behavioral Design", images:[]},
+    note:"SaaS · Produkt · Service Design · Behavioral Design", images:shots("ben","01","02","03","04","05","06","07","08","09")},
 
   ecommerce:{name:"Samsung E-Commerce", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2021–2024",
     lead1:"Ich habe das Designsystem für Samsung.de entwickelt und Tarifseiten, Flows und Funnel konsequent auf Conversion und Wachstum optimiert.",
@@ -34,7 +37,7 @@ const CASES = {
     body:"Im Cheil-Team habe ich die Buy-Komponenten und das Designsystem in Figma gepflegt, den Trade-in-Flow und die Tarifseiten gestaltet und den Buy-Prozess samt Funnel mit Analyse und A/B-Tests optimiert. Die Favoriten-Komponente speichert ohne Login über Cookies. Dazu kamen Launch-Events und Gamification-Module für die Black-Friday-Plattform.",
     result:"",
     metrics:[["Trade-in", "Flow und Tarifseiten"], ["Figma", "Designsystem mit Buy-Komponenten"], ["A/B", "Tests für Buy-Prozess und Funnel"]],
-    note:"E-Commerce · Designsystem · Funnel-Optimierung · A/B-Tests", images:[]},
+    note:"E-Commerce · Designsystem · Funnel-Optimierung · A/B-Tests", images:shots("ecommerce","01","02","03","04","05","06","07","08")},
 
   cosmos:{name:"cosmos", client:"cosmos GmbH<br>Inhouse<br>2025",
     lead1:"cosmos zeigt Geschäftsführern live, ob ihre Maßnahmen die Unternehmensziele erreichen.",
@@ -42,7 +45,7 @@ const CASES = {
     body:"Entscheider treffen Entscheidungen oft auf veralteten Zahlen. cosmos zeigt, wie Maßnahmen entlang der Customer Journey auf Unternehmensziele wirken. UX und Entwicklung arbeiteten getrennt, Releases stauten sich. Ich legte die UX-Strategie für den Rebrand fest, verband beide Teams zu einem Produktteam und baute Onboarding, TargetLens und KPI Map.",
     result:"Nach vier Wochen arbeitete das Produktteam in einem gemeinsamen Ablauf und lieferte schneller. Im März ging die Beta mit Marken aus dem DACH-Raum live. Nutzer bewerten cosmos auf OMR mit 4,9 von 5.",
     metrics:[["4 Wochen", "bis zum gemeinsamen Produktteam"], ["4 Monate", "vom Rebrand zur neuen Arbeitsweise"], ["4,9 / 5", "Bewertung auf OMR"]],
-    note:"SaaS · Head of UX / CX · Teamaufbau · Rebrand", images:[]},
+    note:"SaaS · Head of UX / CX · Teamaufbau · Rebrand", images:shots("cosmos","01","02","03","04","05")},
 
   auris:{name:"AURIS", client:"Samsung Deutschland und Österreich<br>Cheil Germany GmbH<br>2023–2024",
     lead1:"Am Regal tippen, Soundbar wechseln, Unterschied hören: AURIS macht 6 Soundbars vergleichbar.",
@@ -50,7 +53,7 @@ const CASES = {
     body:"Am Regal stehen immer mehr Soundbars, erklärt über Datenblätter, die niemand versteht. Den Unterschied hört man. Dazu ist es laut und die Aufmerksamkeit kurz. Ich reduzierte das Interface auf drei Informationen: welche Soundbar spielt, was sie unterscheidet, ein Tipp zum Wechseln. Film, Gaming und Sport bleiben beim Wechsel erhalten, damit Kunden denselben Moment vergleichen.",
     result:"Kunden wählen ein Szenario, tippen und hören den Unterschied sofort. Die Verweildauer stieg im Schnitt um 4 Minuten. Nach dem Start in DACH folgten weitere Länder. Samsung führt AURIS als Best Practice, mit Gold und Silber bei den Best Practice Shop Awards.",
     metrics:[["+4 Min.", "Verweildauer im Schnitt"], ["2 Awards", "Gold und Silber, Shop Awards"], ["DACH", "Start, danach weitere Länder in Europa"]],
-    note:"Retail · Phygital · Interface · Head of UX / CX R&D", images:[]},
+    note:"Retail · Phygital · Interface · Head of UX / CX R&D", images:shots("auris","01","02","03","04","05","06")},
 
   games:{name:"Black Friday", client:"Samsung Europe<br>Cheil Germany GmbH<br>2022–2025",
     lead1:"Samsung macht aus Black Friday ein Spiel, in dem Kunden den Rabatt selbst verdienen.",
@@ -58,7 +61,7 @@ const CASES = {
     body:"Zum Black Friday werben alle mit Rabatten. Samsung brauchte einen Grund, im Shop zu bleiben. Ich gestaltete drei Ausgaben: 2022 Level Up Your Deal, 2023 Smartopia (3D-Welt mit täglich neuem Spiel in 17 Ländern), 2025 Galaxy AI Arcade (26 Tage, 26 Länder, sechs Minispiele, Gewinner erhalten einen Rabattcode). Auszeichnungen: Cresta Bronze 2023, Cresta Finalist 2024.",
     result:"Smartopia 2023 war eine der erfolgreichsten Black-Weeks-Kampagnen von Samsung: 20 % mehr Umsatz als im Vorjahr, 63,5 % höhere Conversion bei Spielern, 27 % höherer Bestellwert pro Besucher.",
     metrics:[["+20 %", "Umsatz, Black Weeks 2023"], ["+63,5 %", "Conversion bei Spielern"], ["17", "Länder"]],
-    note:"E-Commerce · Branded Game · Gamification · Head of UX", images:[]},
+    note:"E-Commerce · Branded Game · Gamification · Head of UX", images:shots("games","01","02","03","04","08")},
 
   amg:{name:"Mercedes-AMG", client:"Mercedes-AMG GmbH<br>BOLD digital GmbH<br>2018–2019",
     lead1:"Von der Rennstrecke bis zur Bestellung des AMG GT4 bleibt der Käufer in einer Markenwelt.",
@@ -66,7 +69,7 @@ const CASES = {
     body:"Ein Rennfahrzeug lässt sich in sehr vielen Varianten konfigurieren, und viele Optionen erschweren die Entscheidung. Ich analysierte alle digitalen Kanäle entlang der Customer Journey und entwarf eine zusammenhängende Erlebnisarchitektur: Konfigurator, Storytelling je Fahrzeug, Inhalte zu Events, die AMG-Performance-Website und der Bestellprozess für Kundensport-Fahrzeuge.",
     result:"Die Markenwelt führt von der Rennstrecke über die Konfiguration bis zum Kauf, ohne Sprung in einen Shop. Besucher blieben im Schnitt 4 Minuten länger, es gab 17 % mehr Konfigurationen und 35 % mehr Klicks.",
     metrics:[["+4 Min.", "Verweildauer im Schnitt"], ["+17 %", "Konfigurationen"], ["+35 %", "Click-through-Rate"]],
-    note:"Premium-Marke · Creative Lead · Konfigurator und Bestellprozess", images:[]},
+    note:"Premium-Marke · Creative Lead · Konfigurator und Bestellprozess", images:shots("amg","01","02","03","04","05","06","07","08")},
 
   smartways:{name:"SmartWays", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2019–2023",
     lead1:"SmartWays plant den Außendienst für 8.000 Samsung-Verkaufsstellen und spart Wege, Zeit und CO<sub>2</sub>.",
@@ -130,6 +133,10 @@ function profileKey(){
 
 function slideHTML(src, alt){
   if(/\.(mp4|webm)$/i.test(src)) return `<figure class="slide"><video src="${src}" muted loop playsinline autoplay preload="metadata" aria-label="${alt}"></video></figure>`;
+  if(/-1600\.webp$/.test(src)){
+    const small = src.replace("-1600.webp","-1000.webp");
+    return `<figure class="slide"><img src="${src}" srcset="${small} 1000w, ${src} 1600w" sizes="(max-width:900px) 100vw, 1200px" width="1600" height="1000" alt="${alt}" loading="lazy" decoding="async"></figure>`;
+  }
   return `<figure class="slide"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></figure>`;
 }
 
