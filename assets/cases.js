@@ -142,11 +142,12 @@ function profileKey(){
 
 function slideHTML(src, alt){
   if(/\.(mp4|webm)$/i.test(src)) return `<figure class="slide"><video src="${src}" muted loop playsinline autoplay preload="metadata" aria-label="${alt}"></video></figure>`;
+  /* Bilder tragen ihre Adresse zuerst in data-Attributen. lazyImages() setzt sie erst, wenn das Bild in die Nähe des Bildschirms kommt. */
   if(/-1600\.webp$/.test(src)){
     const v = (w) => src.replace("-1600.webp", "-" + w + ".webp");
-    return `<figure class="slide"><img src="${src}" srcset="${v(480)} 480w, ${v(800)} 800w, ${v(1000)} 1000w, ${v(1200)} 1200w, ${src} 1600w" sizes="(max-width:699px) calc(100vw - 40px), (max-width:1099px) 67vw, 845px" width="1600" height="1000" alt="${alt}" loading="lazy" decoding="async"></figure>`;
+    return `<figure class="slide"><img data-src="${src}" data-srcset="${v(480)} 480w, ${v(800)} 800w, ${v(1000)} 1000w, ${v(1200)} 1200w, ${src} 1600w" sizes="(max-width:699px) calc(100vw - 40px), (max-width:1099px) 67vw, 845px" width="1600" height="1000" alt="${alt}" decoding="async"></figure>`;
   }
-  return `<figure class="slide"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></figure>`;
+  return `<figure class="slide"><img data-src="${src}" alt="${alt}" decoding="async"></figure>`;
 }
 
 function caseHTML(id, first){
@@ -336,6 +337,26 @@ function measure(){
   root.setProperty("--main-w", Math.round(r.width) + "px");
   root.setProperty("--main-right", Math.max(0, Math.round(b.width - left - r.width)) + "px");
 }
+/* Bilder erst laden, wenn sie nahe am Bildschirm sind. Dazu kommt das jeweils nächste Bild im Slider, damit Wischen und Pfeile ohne Lücke laufen. */
+function lazyImages(){
+  const imgs = Array.from(document.querySelectorAll("img[data-src]"));
+  const load = (img) => {
+    if(!img || !img.hasAttribute("data-src")) return;
+    const set = img.getAttribute("data-srcset");
+    if(set) img.srcset = set;
+    img.src = img.getAttribute("data-src");
+    img.removeAttribute("data-src"); img.removeAttribute("data-srcset");
+  };
+  const nextOf = (img) => { const f = img.closest("figure"); const n = f && f.nextElementSibling; return n ? n.querySelector("img[data-src]") : null; };
+  if(!("IntersectionObserver" in window)){ imgs.forEach(load); return; }
+  const io = new IntersectionObserver((es)=>es.forEach((en)=>{
+    if(!en.isIntersecting) return;
+    io.unobserve(en.target);
+    load(en.target);
+    load(nextOf(en.target));
+  }), {rootMargin:"300px 0px"});
+  imgs.forEach(i=>io.observe(i));
+}
 function render(){
   const key = profileKey(), p = PROFILES[key];
   const h1 = $("h1");
@@ -349,6 +370,7 @@ function render(){
   $("cases").innerHTML = listHTML(p.cases);
   measure();
   document.querySelectorAll(".slider").forEach(initSlider);
+  lazyImages();
 }
 render();
 window.addEventListener('resize', measure);

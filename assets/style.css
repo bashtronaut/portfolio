@@ -188,6 +188,7 @@ html{scrollbar-gutter:stable}
 .tags li{height:40px;padding:0 18px;font-size:var(--fs-small)}
 @media (max-width:699px){.top nav{gap:12px}}
 .top nav a,.foot a{display:inline-block;padding:4px 0;margin:-4px 0}
+.slide img[data-src]{visibility:hidden}
 @media (max-width:359px){.top{column-gap:12px}.top nav{gap:10px;font-size:15px}}
 @media (max-width:699px){p,li,span,h1,h2,h3{overflow-wrap:break-word}article .body,.metric span{hyphens:auto}}
 /* Platzhalter, die vor dem Livegang ersetzt werden */
