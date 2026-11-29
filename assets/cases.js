@@ -104,7 +104,7 @@ const REIHENFOLGE = [
   "auris",         // 2023–2024
   "games",         // 2022–2025
   // "smartways",  // 2019–2023  (ausgeblendet, Daten bleiben im Case-Block)
-  "eintracht",     // 2019–2023
+  // "eintracht",  // 2019–2023  (ausgeblendet bis Bilder vorliegen, Daten bleiben im Case-Block)
 ];
 
 /* ============ Daten: Link-Profile (?f=plattform) ============
@@ -112,7 +112,7 @@ const REIHENFOLGE = [
 const PROFILES = {
   alle:{h1:"Customer Experience & Innovation Lead", cases:REIHENFOLGE},
   plattform:{h1:"Plattformen, die Teams jeden Tag benutzen.", cases:["reisacher","ecommerce","cosmos","ben"]},
-  mobile:{h1:"Apps, die man auch zum zweiten Mal öffnet.", cases:["eintracht","ben","reisacher"]},
+  mobile:{h1:"Apps, die man auch zum zweiten Mal öffnet.", cases:["ben","reisacher"]},
   retail:{h1:"Erlebnisse am Regal, die Kaufabsicht messen.", cases:["auris","games","ecommerce"]},
   marke:{h1:"Ideen, die Preise gewinnen und verkaufen.", cases:["amg","games","ecommerce"]},
   mittelstand:{h1:"Abläufe, die Geld sparen, bevor es jemand sieht.", cases:["reisacher","ben","cosmos"]}
