@@ -105,12 +105,12 @@ const CASES = {
 const REIHENFOLGE = [
   "reisacher",     // 2025–2026  Plattform, KI, Prozess
   "amg",           // 2018–2019  Premium-Marke, Konfigurator
+  "ben",           // seit 2024  eigenes Produkt
   "ecommerce",     // 2021–2024  Plattform, Designsystem
   // "# Weitere Arbeiten | Neueste zuerst",  // Trennzeile, bei Bedarf wieder einblenden
   "cosmos",        // 2025
-  "ben",           // seit 2024
-  "auris",         // 2023–2024
   "dhl",           // 2014–2016  Konzern, Design System
+  "auris",         // 2023–2024
   // "games",     // 2022–2025  (ausgeblendet bis Bilder sauber sind, Daten und Bilder bleiben erhalten)
   // "smartways",  // 2019–2023  (ausgeblendet, Daten bleiben im Case-Block)
   // "eintracht",  // 2019–2023  (ausgeblendet bis Bilder vorliegen, Daten bleiben im Case-Block)
