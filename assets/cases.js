@@ -55,6 +55,14 @@ const CASES = {
     metrics:[["+4 Min.", "Verweildauer im Schnitt"], ["2 Awards", "Gold und Silber, Shop Awards"], ["DACH", "Start, danach weitere Länder in Europa"]],
     note:"Retail · Phygital · Interface · Head of UX / CX", images:shots("auris","01","02","03","04","05","06")},
 
+  dhl:{name:"DHL.com", client:"DHL International<br>Razorfish GmbH<br>2014–2016",
+    lead1:"Aus Länderseiten mit eigenen Regeln wurde ein Website-System für DHL in über 220 Ländern. Ich habe als Lead Art Director bei Razorfish Grid, Look and Feel und Komponenten entwickelt.",
+    lead2:"Das Design System entstand in 6 Monaten und wurde von allen DHL-Gruppeneinheiten übernommen.",
+    body:"DHL hatte über Jahre ein Netz internationaler Websites aufgebaut, jede etwas anders, jede mit eigenen Regeln. Das kostete Pflegeaufwand und zeigte die Marke uneinheitlich. Ich war vom ersten Workshop bis zum Launch dabei, entwickelte das Grid, steuerte Look and Feel und das Verhalten der Typografie und baute die Komponenten über alle Breakpoints. Dazu kamen Beispiel-Layouts, Klickdummys in InVision und die Begleitung der Qualitätssicherung im Roll-out. Für die globale Kampagne 2015 gestaltete ich die Website mit interaktiven Infografiken und eigenem Icon-Set.",
+    result:"Das modulare System wurde der Standard für DHL-Websites und senkte den Pflegeaufwand. Konkrete Kennzahlen unterliegen einer Geheimhaltungsvereinbarung.",
+    metrics:[["220+", "Länder und Gebiete"], ["6 Monate", "bis zum globalen Design System"], ["1", "System für alle Gruppeneinheiten"]],
+    note:"Konzern · Design System · Website-System · Art Direction", images:shots("dhl","01","02","03","04","05")},
+
   games:{name:"Black Friday", client:"Samsung Europe<br>Cheil Germany GmbH<br>2022–2025",
     lead1:"Samsung macht aus Black Friday ein Spiel, in dem Kunden den Rabatt selbst verdienen.",
     lead2:"Ich habe die Spiele von 2022 bis 2025 gestaltet, 2023 als Head of UX.",
@@ -102,6 +110,7 @@ const REIHENFOLGE = [
   "cosmos",        // 2025
   "ben",           // seit 2024
   "auris",         // 2023–2024
+  "dhl",           // 2014–2016  Konzern, Design System
   // "games",     // 2022–2025  (ausgeblendet bis Bilder sauber sind, Daten und Bilder bleiben erhalten)
   // "smartways",  // 2019–2023  (ausgeblendet, Daten bleiben im Case-Block)
   // "eintracht",  // 2019–2023  (ausgeblendet bis Bilder vorliegen, Daten bleiben im Case-Block)
@@ -111,10 +120,10 @@ const REIHENFOLGE = [
    Jedes Profil zeigt eine eigene Auswahl in eigener Reihenfolge. "alle" ist die Startseite. */
 const PROFILES = {
   alle:{h1:"Customer Experience & Innovation Lead", cases:REIHENFOLGE},
-  plattform:{h1:"Plattformen, die Teams jeden Tag benutzen.", cases:["reisacher","ecommerce","cosmos","ben"]},
+  plattform:{h1:"Plattformen, die Teams jeden Tag benutzen.", cases:["reisacher","ecommerce","cosmos","ben","dhl"]},
   mobile:{h1:"Apps, die man auch zum zweiten Mal öffnet.", cases:["ben","reisacher"]},
   retail:{h1:"Erlebnisse am Regal, die Kaufabsicht messen.", cases:["auris","ecommerce"]},
-  marke:{h1:"Ideen, die Preise gewinnen und verkaufen.", cases:["amg","ecommerce"]},
+  marke:{h1:"Ideen, die Preise gewinnen und verkaufen.", cases:["amg","ecommerce","dhl"]},
   mittelstand:{h1:"Abläufe, die Geld sparen, bevor es jemand sieht.", cases:["reisacher","ben","cosmos"]}
 };
 
