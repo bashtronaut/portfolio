@@ -23,7 +23,6 @@ Ich verantworte die End-to-End Customer Journey von der Analyse bis in den Betri
 - cosmos: cosmos zeigt Geschäftsführern live, ob ihre Maßnahmen die Unternehmensziele erreichen. Ich habe als Head of UX / CX die UX-Strategie für den Rebrand gesetzt und aus zwei Teams ein Produktteam gemacht. Kunde, Agentur, Jahr: cosmos GmbH, Inhouse, 2025.
 - Ben App: Ben schickt Wartende per Push zurück, wenn sie dran sind, ohne Konto und ohne persönliche Daten. Ich habe Produkt, UX, Design und Marke mit den Gründern gebaut, von der Skizze bis zum Marktstart. Kunde, Agentur, Jahr: Ben App (eigenes Produkt), Garage51 GmbH, seit 2024.
 - AURIS: Am Regal tippen, Soundbar wechseln, Unterschied hören: AURIS macht 6 Soundbars vergleichbar. Ich habe als Head of UX / CX R&D das UX-Team geleitet und Samsung betreut. Kunde, Agentur, Jahr: Samsung Deutschland und Österreich, Cheil Germany GmbH, 2023–2024.
-- Black Friday: Samsung macht aus Black Friday ein Spiel, in dem Kunden den Rabatt selbst verdienen. Ich habe die Spiele von 2022 bis 2025 gestaltet, 2023 als Head of UX. Kunde, Agentur, Jahr: Samsung Europe, Cheil Germany GmbH, 2022–2025.
 
 ## Fachgebiete
 
