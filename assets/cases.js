@@ -98,7 +98,7 @@ const REIHENFOLGE = [
   "reisacher",     // 2025–2026  Plattform, KI, Prozess
   "amg",           // 2018–2019  Premium-Marke, Konfigurator
   "ecommerce",     // 2021–2024  Plattform, Designsystem
-  "# Weitere Arbeiten | Neueste zuerst",
+  // "# Weitere Arbeiten | Neueste zuerst",  // Trennzeile, bei Bedarf wieder einblenden
   "cosmos",        // 2025
   "ben",           // seit 2024
   "auris",         // 2023–2024
