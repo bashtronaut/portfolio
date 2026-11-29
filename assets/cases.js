@@ -144,7 +144,7 @@ function slideHTML(src, alt){
   if(/\.(mp4|webm)$/i.test(src)) return `<figure class="slide"><video src="${src}" muted loop playsinline autoplay preload="metadata" aria-label="${alt}"></video></figure>`;
   if(/-1600\.webp$/.test(src)){
     const small = src.replace("-1600.webp","-1000.webp");
-    return `<figure class="slide"><img src="${src}" srcset="${small} 1000w, ${src} 1600w" sizes="(max-width:900px) 100vw, 1200px" width="1600" height="1000" alt="${alt}" loading="lazy" decoding="async"></figure>`;
+    return `<figure class="slide"><img src="${src}" srcset="${small} 1000w, ${src} 1600w" sizes="(max-width:699px) calc(100vw - 40px), (max-width:1099px) 67vw, 845px" width="1600" height="1000" alt="${alt}" loading="lazy" decoding="async"></figure>`;
   }
   return `<figure class="slide"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></figure>`;
 }
