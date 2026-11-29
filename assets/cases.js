@@ -56,10 +56,10 @@ const CASES = {
     note:"Retail · Phygital · Interface · Head of UX / CX", images:shots("auris","01","02","03","04","05","06")},
 
   dhl:{name:"DHL.com", client:"DHL International<br>Razorfish GmbH<br>2014–2016",
-    lead1:"Aus Länderseiten mit eigenen Regeln wurde ein Website-System für DHL in über 220 Ländern. Ich habe als Lead Art Director bei Razorfish Grid, Look and Feel und Komponenten entwickelt.",
-    lead2:"Das Design System entstand in 6 Monaten und wurde von allen DHL-Gruppeneinheiten übernommen.",
+    lead1:"Über 220 Länder bauen ihre DHL-Website jetzt aus denselben Komponenten, statt jede Seite nach eigenen Regeln.",
+    lead2:"Ich habe als Lead Art Director bei Razorfish Grid, Look and Feel und Komponenten entwickelt und das Design System in 6 Monaten aufgebaut.",
     body:"DHL hatte über Jahre ein Netz internationaler Websites aufgebaut, jede etwas anders, jede mit eigenen Regeln. Das kostete Pflegeaufwand und zeigte die Marke uneinheitlich. Ich war vom ersten Workshop bis zum Launch dabei, entwickelte das Grid, steuerte Look and Feel und das Verhalten der Typografie und baute die Komponenten über alle Breakpoints. Dazu kamen Beispiel-Layouts, Klickdummys in InVision und die Begleitung der Qualitätssicherung im Roll-out. Für die globale Kampagne 2015 gestaltete ich die Website mit interaktiven Infografiken und eigenem Icon-Set.",
-    result:"Das modulare System wurde der Standard für DHL-Websites und senkte den Pflegeaufwand. Konkrete Kennzahlen unterliegen einer Geheimhaltungsvereinbarung.",
+    result:"Alle DHL-Gruppeneinheiten haben das System übernommen. Es wurde der Standard für DHL-Websites und senkte den Pflegeaufwand. Kennzahlen unterliegen einer Geheimhaltungsvereinbarung.",
     metrics:[["220+", "Länder und Gebiete"], ["6 Monate", "bis zum globalen Design System"], ["1", "System für alle Gruppeneinheiten"]],
     note:"Konzern · Design System · Website-System · Art Direction", images:shots("dhl","01","02","03","04","05")},
 

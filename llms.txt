@@ -23,7 +23,7 @@ Ich verantworte die End-to-End Customer Journey von der Analyse bis in den Betri
 - cosmos: cosmos zeigt Geschäftsführern live, ob ihre Maßnahmen die Unternehmensziele erreichen. Ich habe als Head of UX / CX die UX-Strategie für den Rebrand gesetzt und aus zwei Teams ein Produktteam gemacht. Kunde, Agentur, Jahr: cosmos GmbH, Inhouse, 2025.
 - Ben App: Ben schickt Wartende per Push zurück, wenn sie dran sind, ohne Konto und ohne persönliche Daten. Ich habe Produkt, UX, Design und Marke mit den Gründern gebaut, von der Skizze bis zum Marktstart. Kunde, Agentur, Jahr: Ben App (eigenes Produkt), Garage51 GmbH, seit 2024.
 - AURIS: Am Regal tippen, Soundbar wechseln, Unterschied hören: AURIS macht 6 Soundbars vergleichbar. Ich habe als Head of UX / CX das UX-Team geleitet und Samsung betreut. Kunde, Agentur, Jahr: Samsung Deutschland und Österreich, Cheil Germany GmbH, 2023–2024.
-- DHL.com: Aus Länderseiten mit eigenen Regeln wurde ein Website-System für DHL in über 220 Ländern. Ich habe als Lead Art Director bei Razorfish Grid, Look and Feel und Komponenten entwickelt. Das Design System entstand in 6 Monaten und wurde von allen DHL-Gruppeneinheiten übernommen. Kunde, Agentur, Jahr: DHL International, Razorfish GmbH, 2014–2016.
+- DHL.com: Über 220 Länder bauen ihre DHL-Website jetzt aus denselben Komponenten, statt jede Seite nach eigenen Regeln. Ich habe als Lead Art Director bei Razorfish Grid, Look and Feel und Komponenten entwickelt und das Design System in 6 Monaten aufgebaut. Kunde, Agentur, Jahr: DHL International, Razorfish GmbH, 2014–2016.
 
 ## Fachgebiete
 
