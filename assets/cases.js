@@ -33,7 +33,7 @@ const CASES = {
 
   ecommerce:{name:"Samsung E-Commerce", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2021–2024",
     lead1:"Ich habe das Designsystem für Samsung.de entwickelt und Tarifseiten, Flows und Funnel konsequent auf Conversion und Wachstum optimiert.",
-    lead2:"Als Senior UX Designer und später Head of UX habe ich Buy-Prozesse, Trade-in-Flows, Tarifseiten und Komponenten gestaltet.",
+    lead2:"Dazu gestaltete ich Buy-Prozesse, Trade-in-Flows, Tarifseiten und Komponenten.",
     body:"Im Cheil-Team habe ich die Buy-Komponenten und das Designsystem in Figma gepflegt, den Trade-in-Flow und die Tarifseiten gestaltet und den Buy-Prozess samt Funnel mit Analyse und A/B-Tests optimiert. Die Favoriten-Komponente speichert ohne Login über Cookies. Dazu kamen Launch-Events und Gamification-Module für die Black-Friday-Plattform.",
     result:"",
     metrics:[["Trade-in", "Flow und Tarifseiten"], ["Figma", "Designsystem mit Buy-Komponenten"], ["A/B", "Tests für Buy-Prozess und Funnel"]],
