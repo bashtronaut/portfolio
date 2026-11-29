@@ -33,7 +33,7 @@ const CASES = {
 
   ecommerce:{name:"Samsung E-Commerce", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2021–2024",
     lead1:"Ich habe das Designsystem für Samsung.de entwickelt und Tarifseiten, Flows und Funnel konsequent auf Conversion und Wachstum optimiert.",
-    lead2:"Als Head of UX / CX R&D habe ich Buy-Prozesse, Trade-in-Flows, Tarifseiten und Komponenten gestaltet.",
+    lead2:"Als Head of UX / CX habe ich Buy-Prozesse, Trade-in-Flows, Tarifseiten und Komponenten gestaltet.",
     body:"Im Cheil-Team habe ich die Buy-Komponenten und das Designsystem in Figma gepflegt, den Trade-in-Flow und die Tarifseiten gestaltet und den Buy-Prozess samt Funnel mit Analyse und A/B-Tests optimiert. Die Favoriten-Komponente speichert ohne Login über Cookies. Dazu kamen Launch-Events und Gamification-Module für die Black-Friday-Plattform.",
     result:"",
     metrics:[["Trade-in", "Flow und Tarifseiten"], ["Figma", "Designsystem mit Buy-Komponenten"], ["A/B", "Tests für Buy-Prozess und Funnel"]],
@@ -49,11 +49,11 @@ const CASES = {
 
   auris:{name:"AURIS", client:"Samsung Deutschland und Österreich<br>Cheil Germany GmbH<br>2023–2024",
     lead1:"Am Regal tippen, Soundbar wechseln, Unterschied hören: AURIS macht 6 Soundbars vergleichbar.",
-    lead2:"Ich habe als Head of UX / CX R&D das UX-Team geleitet und Samsung betreut.",
+    lead2:"Ich habe als Head of UX / CX das UX-Team geleitet und Samsung betreut.",
     body:"Am Regal stehen immer mehr Soundbars, erklärt über Datenblätter, die niemand versteht. Den Unterschied hört man. Dazu ist es laut und die Aufmerksamkeit kurz. Ich reduzierte das Interface auf drei Informationen: welche Soundbar spielt, was sie unterscheidet, ein Tipp zum Wechseln. Film, Gaming und Sport bleiben beim Wechsel erhalten, damit Kunden denselben Moment vergleichen.",
     result:"Kunden wählen ein Szenario, tippen und hören den Unterschied sofort. Die Verweildauer stieg im Schnitt um 4 Minuten. Nach dem Start in DACH folgten weitere Länder. Samsung führt AURIS als Best Practice, mit Gold und Silber bei den Best Practice Shop Awards.",
     metrics:[["+4 Min.", "Verweildauer im Schnitt"], ["2 Awards", "Gold und Silber, Shop Awards"], ["DACH", "Start, danach weitere Länder in Europa"]],
-    note:"Retail · Phygital · Interface · Head of UX / CX R&D", images:shots("auris","01","02","03","04","05","06")},
+    note:"Retail · Phygital · Interface · Head of UX / CX", images:shots("auris","01","02","03","04","05","06")},
 
   games:{name:"Black Friday", client:"Samsung Europe<br>Cheil Germany GmbH<br>2022–2025",
     lead1:"Samsung macht aus Black Friday ein Spiel, in dem Kunden den Rabatt selbst verdienen.",
