@@ -1,8 +1,7 @@
 /* ============ Daten: Über mich ============ */
 const INTRO = [
-  "Transformation wird im Alltag des Teams entschieden, nicht auf der Strategiefolie. Dort arbeite ich: als Problemlöser an der Schnittstelle von Design, Technik und Business, als Customer Experience Lead, in der UX-Strategie oder als Innovation Lead.",
-  "Ich verantworte die End-to-End Customer Journey von der Analyse bis in den Betrieb und liefere selbst mit. KI gehört fest zu meinem Designprozess, Werkzeuge und Abläufe passe ich laufend an.",
-  "18 Jahre Erfahrung, vom Startup bis Samsung, DHL und Mercedes-AMG. Für Unternehmen, die sofortigen Impact brauchen."
+  "Transformation wird im Alltag des Teams entschieden, nicht auf der Strategiefolie. Dort führe ich: 18 Jahre als Head of UX und Customer Experience, verantwortlich für Produkt, Team und Ergebnis, bei Samsung, DHL und Mercedes-AMG, im Startup und im SaaS-Unternehmen. 42 Auszeichnungen.",
+  "Ich suche meine nächste Herausforderung auf Führungsebene und bin ab sofort verfügbar. Schreiben Sie mir an <a href=\"mailto:alexander.neusinger@icloud.com\">alexander.neusinger@icloud.com</a>."
 ];const INTRO_NOTE = 'Red Dot Best of the Best 2018, Cristal Festival Grand Cristal 2017, Cresta Awards Gold 2020, New York Festivals Gold 2022. Alle auf der Seite <a href="/awards">Awards</a>.';
 
 /* ============ Daten: Cases ============
