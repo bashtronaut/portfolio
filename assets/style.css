@@ -202,6 +202,7 @@ html{scrollbar-gutter:stable}
 .slide:hover .zoom,.zoom:focus-visible{opacity:1;transform:none}
 .zoom:hover,.fx-x:hover{background:rgba(255,255,255,.95)}
 @media (hover:none){ .zoom{opacity:1;transform:none} }
+@media (max-width:699px){ .zoom{display:none} }
 .slider.is-focus .slide{visibility:hidden}
 .fx{position:fixed;inset:0;z-index:1000;touch-action:none;overscroll-behavior:contain}
 .fx{touch-action:pan-y;cursor:grab}.fx.dg{cursor:grabbing}.fx.dg .fx-s{transition:none!important}.fx button{cursor:pointer}.fx-s{-webkit-user-select:none;user-select:none}
