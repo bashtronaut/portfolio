@@ -2,7 +2,7 @@
 /* Einbettung in fremde Seiten verhindern (frame-ancestors geht per Meta-Tag nicht) */
 try{ if(window.top !== window.self){ document.documentElement.style.display = "none"; } }
 catch(e){ document.documentElement.style.display = "none"; }
-const EMAIL = "alexander.neusinger@icloud.com";
+const EMAIL = "alex@sonoisy.de";
 
 /* Erfahrungsjahre live: Zahl = aktuelles Jahr minus Startjahr (data-years) */
 (function(){
