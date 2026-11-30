@@ -17,10 +17,10 @@ const img = (id, ...files) => files.map(f => "cases/" + id + "/" + f);
 const shots = (id, ...nums) => nums.map(n => "cases/" + id + "/" + n + "-1600.webp");
 const CASES = {
   reisacher:{name:"Aufbereiter Portal", client:"Reisacher GmbH<br>Garage51 GmbH<br>2025–2026",
-    lead1:"Ein Portal ersetzt Papier-Checklisten und zeigt Reisacher die Auslastung von 8 Standorten live.",
-    lead2:"Ich habe als Head of UX / CX Analyse, UX-Konzept und UI geleitet.",
-    body:"Papier-Checklisten, Zeitarbeit, Sprachbarrieren und langsame Software liefen nebeneinander. Die Geschäftsführung sah Engpässe erst, wenn sie Geld kosteten. Nach Gesprächen mit Mechanikern und Management entstand ein Portal mit zwei Sichten: Live-Dashboards fürs Management, geführte Checklisten für die Werkstatt. Ein klickbarer Prototyp stand vor dem Bau. Ich habe das Portal in Figma gestaltet und mit KI schneller zu einem System ausgebaut. Von den Wireframes bis zum Einsatz an allen Standorten übergab ich Hand in Hand an die Entwicklung und begleitete die Umsetzung.",
-    result:"Jedes Team sieht die Auslastung live, Aufträge laufen ohne Umwege, Fehler werden seltener. Die Geschäftsführung verschiebt Kapazitäten zwischen den Häusern. Rollout an allen 8 Standorten in 3 Monaten.",
+    lead1:"Ein Portal ersetzt Papier-Checklisten und zeigt Reisacher die Auslastung von 8 Standorten in Echtzeit.",
+    lead2:"Als Head of UX / CX habe ich Analyse, UX-Konzept und UI geleitet.",
+    body:"Papier-Checklisten, Zeitarbeit, Sprachbarrieren und langsame Software liefen nebeneinander. Die Geschäftsführung sah Engpässe erst, wenn sie Geld kosteten. Zuerst habe ich mit Mechanikern und Management gesprochen. Daraus folgte die Entscheidung für ein Portal mit zwei Sichten: Live-Dashboards fürs Management, geführte Checklisten für die Werkstatt. Danach entstanden Wireframes und ein klickbarer Prototyp, bevor gebaut wurde. Ich habe das Portal in Figma gestaltet und mit KI schneller zu einem System ausgebaut. Bis zum Rollout an allen Standorten habe ich Hand in Hand mit der Entwicklung gearbeitet und die Umsetzung begleitet.",
+    result:"Jedes Team sieht die Auslastung live, Aufträge laufen ohne Umwege, Fehler werden seltener. Die Geschäftsführung verschiebt Kapazitäten zwischen den Häusern. Rollout an allen 8 Standorten in 6 Monaten.",
     metrics:[["8", "Standorte"], ["6 Monate", "vom Papier zum Live-Cockpit"], ["2", "Plattformen: Web und iOS"]],
     note:"Mittelstand · Head of UX / CX · Prozessdesign · KI-gestützt in Figma · Web und iOS", images:shots("reisacher","01","02","03","04","05","06","07","08")},
 
