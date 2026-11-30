@@ -239,7 +239,7 @@ function enableDrag(track, step){
   let id = null, moved = false, startX = 0, startL = 0, startI = 0, startRb = 0, samples = [];
   const rubber = (x)=>{ const W = track.clientWidth; return (1 - 1 / (x * 0.55 / W + 1)) * W; };
   track.addEventListener("pointerdown", (e)=>{
-    if(e.pointerType === "touch" || e.button !== 0 || id !== null) return;
+    if(e.pointerType === "touch" || e.button !== 0 || id !== null || e.target.closest(".zoom")) return;
     track.classList.add("drag");   /* vor dem Lesen von scrollLeft, sonst rastet der Browser ein */
     cancelGlide(track);
     startRb = parseFloat(track.style.getPropertyValue("--rb")) || 0;
@@ -314,6 +314,14 @@ function initSlider(root){
     if(e.key==="End"){ e.preventDefault(); goTo(slides.length - 1); }
   });
   enableDrag(track, step);
+  slides.forEach((s)=>{
+    if(!s.querySelector("img") || s.querySelector(".zoom")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "zoom"; b.setAttribute("aria-label", "Bild vergrößern");
+    b.innerHTML = ICON_MAX;
+    b.addEventListener("click", (e)=>{ e.stopPropagation(); openFocus(root, track, slides, s, b, step); });
+    s.appendChild(b);
+  });
   /* Videos nur abspielen, solange sie sichtbar sind */
   const vids = track.querySelectorAll("video");
   if(vids.length && "IntersectionObserver" in window){
@@ -322,6 +330,121 @@ function initSlider(root){
   }
   window.addEventListener("resize", sync);
   sync();
+}
+
+/* ============ Fokus-Modus: Bild vergrößern ============
+   Jedes Bild wird einmal in Zielgröße gebaut und per Transform vom Slider-Platz an seinen Fokus-Platz geschoben.
+   Beim Schließen läuft derselbe Weg zurück. Nachbarbilder rücken seitlich herein, Pager und Pfeile bleiben unter dem Bild. */
+const FX_ICON = (d)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const ICON_MAX = FX_ICON('<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/>');
+const ICON_MIN = FX_ICON('<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" x2="21" y1="10" y2="3"/><line x1="3" x2="10" y1="21" y2="14"/>');
+const FX_RATIO = 1.6, FX_RADIUS = 24;
+function fxMetrics(){
+  const vw = innerWidth, vh = innerHeight, sm = vw < 700;
+  const pad = sm ? 16 : 40, side = sm ? 16 : 48, ctl = 60;
+  const W = Math.max(200, Math.min(vw - side * 2, (vh - pad * 2 - ctl) * FX_RATIO));
+  const H = W / FX_RATIO;
+  return { W, H, gap: sm ? 12 : 24, left: (vw - W) / 2, top: Math.max(pad, (vh - H - ctl) / 2) };
+}
+function openFocus(root, track, slides, from, trigger, stepFn){
+  if(document.querySelector(".fx")) return;
+  const items = slides.filter((s)=>s.querySelector("img"));
+  let idx = Math.max(0, items.indexOf(from)), M = fxMetrics(), closing = false, px = null;
+  const fx = document.createElement("div");
+  fx.className = "fx" + (REDUCE ? " rm" : "");
+  fx.setAttribute("role", "dialog"); fx.setAttribute("aria-modal", "true"); fx.setAttribute("aria-label", "Bildansicht");
+  const bg = document.createElement("div"); bg.className = "fx-bg"; fx.appendChild(bg);
+  const els = items.map((it, k)=>{
+    const im = it.querySelector("img");
+    const f = document.createElement("figure"); f.className = "fx-s";
+    const i2 = document.createElement("img"); i2.alt = im.alt || ""; i2.decoding = "async"; i2.draggable = false;
+    const full = im.getAttribute("src") || im.getAttribute("data-src") || "";
+    i2.src = im.currentSrc || full;
+    if(full && i2.src !== full){ const p = new Image(); p.onload = ()=>{ i2.src = full; }; p.src = full; }
+    f.appendChild(i2);
+    f.addEventListener("click", ()=>{ if(k !== idx) go(k); });
+    fx.appendChild(f);
+    return f;
+  });
+  const ui = document.createElement("div"); ui.className = "fx-ui";
+  const dotsBox = document.createElement("div"); dotsBox.className = "dots";
+  const dots = items.map((_, k)=>{
+    const d = document.createElement("button"); d.type = "button"; d.className = "dot"; d.setAttribute("aria-label", "Bild " + (k + 1));
+    d.addEventListener("click", ()=>go(k)); dotsBox.appendChild(d); return d;
+  });
+  const arrows = document.createElement("div"); arrows.className = "arrows";
+  const mk = (dir, label)=>{
+    const b = root.querySelector('[data-dir="' + dir + '"]').cloneNode(true);
+    b.removeAttribute("data-dir"); b.disabled = false; b.setAttribute("aria-label", label);
+    b.addEventListener("click", ()=>go(idx + dir)); arrows.appendChild(b); return b;
+  };
+  const prev = mk(-1, "Vorheriges Bild"), next = mk(1, "Nächstes Bild");
+  ui.appendChild(dotsBox); ui.appendChild(arrows); fx.appendChild(ui);
+  const x = document.createElement("button"); x.type = "button"; x.className = "fx-x"; x.setAttribute("aria-label", "Ansicht schließen"); x.innerHTML = ICON_MIN;
+  x.addEventListener("click", close); fx.appendChild(x);
+
+  const pos = (k)=>"translate(" + (M.left + (k - idx) * (M.W + M.gap)) + "px," + M.top + "px)";
+  const layout = ()=>{
+    els.forEach((f)=>{ f.style.width = M.W + "px"; f.style.height = M.H + "px"; });
+    ui.style.left = M.left + "px"; ui.style.top = (M.top + M.H + 16) + "px"; ui.style.width = M.W + "px";
+    x.style.left = (M.left + M.W - 56) + "px"; x.style.top = (M.top + 16) + "px";
+  };
+  const place = ()=>{
+    els.forEach((f, k)=>{ f.style.transform = pos(k); f.style.borderRadius = FX_RADIUS + "px"; f.style.opacity = k === idx ? 1 : 0.35; f.classList.toggle("on", k === idx); });
+    dots.forEach((d, k)=>{ if(k === idx) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+    prev.disabled = idx === 0; next.disabled = idx === items.length - 1;
+  };
+  function go(i){ i = Math.max(0, Math.min(items.length - 1, i)); if(i === idx) return; idx = i; place(); }
+  const srcPlace = (k)=>{
+    const r = items[k].getBoundingClientRect(), s = r.width / M.W;
+    return { t: "translate(" + r.left + "px," + r.top + "px) scale(" + s + ")", rad: FX_RADIUS / s };
+  };
+  function close(){
+    if(closing) return; closing = true;
+    cancelGlide(track);
+    track.scrollLeft = slides.indexOf(items[idx]) * stepFn();
+    els.forEach((f, k)=>{ const p = srcPlace(k); f.style.transform = p.t; f.style.borderRadius = p.rad + "px"; f.style.opacity = 1; });
+    fx.classList.remove("show");
+    setTimeout(()=>{
+      fx.remove(); root.classList.remove("is-focus");
+      document.documentElement.style.overflow = ""; document.documentElement.style.paddingRight = "";
+      document.removeEventListener("keydown", onKey); removeEventListener("resize", onResize);
+      trigger.focus({ preventScroll: true });
+      track.dispatchEvent(new Event("scroll"));
+    }, REDUCE ? 30 : 720);
+  }
+  function onKey(e){
+    if(e.key === "Escape"){ e.preventDefault(); close(); }
+    else if(e.key === "ArrowRight"){ e.preventDefault(); go(idx + 1); }
+    else if(e.key === "ArrowLeft"){ e.preventDefault(); go(idx - 1); }
+    else if(e.key === "Tab"){
+      const f = [...fx.querySelectorAll("button:not([disabled])")], i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  }
+  function onResize(){ M = fxMetrics(); fx.classList.add("rs"); layout(); place(); requestAnimationFrame(()=>fx.classList.remove("rs")); }
+  fx.addEventListener("pointerdown", (e)=>{ px = e.target.closest("button") ? null : e.clientX; });
+  fx.addEventListener("pointerup", (e)=>{
+    if(px === null) return;
+    const dx = e.clientX - px; px = null;
+    if(Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
+    else if(Math.abs(dx) < 6 && e.target === bg) close();
+  });
+
+  /* Start: jedes Bild an seinem Slider-Platz, danach Übergang an den Fokus-Platz */
+  const sb = innerWidth - document.documentElement.clientWidth;
+  document.documentElement.style.overflow = "hidden";
+  if(sb > 0) document.documentElement.style.paddingRight = sb + "px";
+  layout();
+  els.forEach((f, k)=>{ const p = srcPlace(k); f.style.transform = p.t; f.style.borderRadius = p.rad + "px"; });
+  document.body.appendChild(fx);
+  root.classList.add("is-focus");
+  void fx.offsetWidth;
+  els.forEach((f)=>f.classList.add("go"));
+  fx.classList.add("show");
+  place();
+  document.addEventListener("keydown", onKey); addEventListener("resize", onResize);
+  x.focus({ preventScroll: true });
 }
 
 
