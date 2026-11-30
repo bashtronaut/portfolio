@@ -33,8 +33,8 @@ const CASES = {
     note:"SaaS · Produkt · Service Design · Behavioral Design", images:shots("ben","01","02","03","04","05","06","07","08","09")},
 
   ecommerce:{name:"Samsung E-Commerce", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2021–2024",
-    lead1:"Ein Shop, der nie fertig ist: Samsung.de probiert neue Patterns, misst sie im A/B-Test und hält das Designsystem auf dem neuesten Stand.",
-    lead2:"Ich habe Hypothesen abgeleitet, Varianten für Buy-Komponenten, Trade-in-Flow und Tarifseiten gestaltet und das Designsystem in Figma gepflegt.",
+    lead1:"Ein Shop, der nie fertig ist: Samsung.de testet neue Patterns, und das Designsystem hält Schritt.",
+    lead2:"Ich habe das Figma-Team geführt, das die Komponenten aufbereitet hat, selbst mitgebaut und Hypothesen in Varianten für Buy-Komponenten, Trade-in-Flow und Tarifseiten übersetzt.",
     body:"Tarifseite, Trade-in, Kampagnen und Buy-Prozess waren über Jahre nebeneinander gewachsen. Kunden wechselten zwischen Seiten, um Gerät, Tarif und Trade-in zusammenzubringen. Nach Analyse und A/B-Tests fiel die Entscheidung: eine Oberfläche statt vieler Seiten. Gerät und Tarif liegen im selben Ablauf, mit Rabatten, Bündeln, Cashback und Sondertarifen. Die Tarifseite wurde eine Vorlage, die andere Märkte übernehmen. Ich habe die Buy-Komponenten und das Designsystem in Figma gepflegt, die Favoriten-Komponente ohne Login über Cookies gebaut und für die Black-Friday-Plattform Launch-Events und Gamification-Module gestaltet. In Figma-Workshops habe ich rund 30 Samsung-Mitarbeiter, darunter Head-ofs und Direktoren, in den Kommentar-Workflow eingeführt.",
     result:"Samsung HQ erklärte die Tarifseite zum Best-Practice-Beispiel und zum Pilotprojekt dafür, wie UX den Verkauf von Services steigert (laut Cheil, April 2021). Black Weeks 2023, Gesamtkampagne laut Cheil: 20 % mehr Umsatz, 63,5 % höhere Conversion bei Spielern.",
     metrics:[["Best Practice", "laut Samsung HQ, Tarifseite"], ["30", "Samsung-Teilnehmer in Figma-Workshops"], ["+20 %", "Umsatz, Black Weeks 2023, Gesamtkampagne laut Cheil"]],
