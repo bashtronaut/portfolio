@@ -321,6 +321,9 @@ function initSlider(root){
     b.innerHTML = ICON_MAX;
     b.addEventListener("click", (e)=>{ e.stopPropagation(); openFocus(root, track, slides, s, b, step); });
     s.appendChild(b);
+    /* Große Fassung vorwärmen, sobald jemand das Bild anfasst: dieses Bild und seine Nachbarn */
+    s.addEventListener("pointerenter", ()=>warmFull(slides, s), {once:true});
+    b.addEventListener("focus", ()=>warmFull(slides, s), {once:true});
   });
   /* Videos nur abspielen, solange sie sichtbar sind */
   const vids = track.querySelectorAll("video");
@@ -345,6 +348,18 @@ function fxMetrics(){
   const W = Math.max(200, Math.min(vw - side * 2, (vh - pad * 2 - ctl) * FX_RATIO));
   const H = W / FX_RATIO;
   return { W, H, gap: sm ? 12 : 24, left: (vw - W) / 2, top: Math.max(pad, (vh - H - ctl) / 2) };
+}
+const FULL_WARM = new Set();
+function warmFull(slides, from){
+  const i = slides.indexOf(from);
+  [i, i + 1, i - 1].forEach((k)=>{
+    const im = slides[k] && slides[k].querySelector("img");
+    if(!im) return;
+    const set = im.getAttribute("srcset") || im.getAttribute("data-srcset") || "";
+    const u = set ? set.split(",").pop().trim().split(" ")[0] : (im.getAttribute("src") || im.getAttribute("data-src"));
+    if(!u || FULL_WARM.has(u)) return;
+    FULL_WARM.add(u); const p = new Image(); p.decoding = "async"; p.src = u;
+  });
 }
 function openFocus(root, track, slides, from, trigger, stepFn){
   if(document.querySelector(".fx")) return;
@@ -491,25 +506,64 @@ function measure(){
   root.setProperty("--main-w", Math.round(r.width) + "px");
   root.setProperty("--main-right", Math.max(0, Math.round(b.width - left - r.width)) + "px");
 }
-/* Bilder erst laden, wenn sie nahe am Bildschirm sind. Dazu kommt das jeweils nächste Bild im Slider, damit Wischen und Pfeile ohne Lücke laufen. */
+/* Bilder laden in drei Stufen. 1) Sobald ein Slider auf 1600 px an den Bildschirm heranrückt, laden seine ersten drei Bilder. 2) Wenn die Seite fertig ist und der Browser Luft hat, laden alle übrigen Bilder nacheinander im Hintergrund, nächstgelegene Slider zuerst. 3) Jedes Bild blendet erst ein, wenn es dekodiert ist, damit nichts aufpoppt. Bei Datensparmodus oder langsamer Verbindung bleibt es bei Stufe 1 und dem jeweils nächsten Bild. */
 function lazyImages(){
   const imgs = Array.from(document.querySelectorAll("img[data-src]"));
-  const load = (img) => {
-    if(!img || !img.hasAttribute("data-src")) return;
+  const conn = navigator.connection || {};
+  const lean = !!conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || "");
+  const load = (img) => new Promise((done)=>{
+    if(!img || !img.hasAttribute("data-src")){ done(); return; }
     const set = img.getAttribute("data-srcset");
+    img.classList.add("pend");
+    const fin = ()=>{ (img.decode ? img.decode() : Promise.resolve()).catch(()=>{}).then(()=>{ img.classList.remove("pend"); done(); }); };
+    img.addEventListener("load", fin, {once:true});
+    img.addEventListener("error", ()=>{ img.classList.remove("pend"); done(); }, {once:true});
     if(set) img.srcset = set;
     img.src = img.getAttribute("data-src");
     img.removeAttribute("data-src"); img.removeAttribute("data-srcset");
-  };
+  });
+  const pending = (root, n)=>Array.from(root.querySelectorAll("img[data-src]")).slice(0, n);
   const nextOf = (img) => { const f = img.closest("figure"); const n = f && f.nextElementSibling; return n ? n.querySelector("img[data-src]") : null; };
   if(!("IntersectionObserver" in window)){ imgs.forEach(load); return; }
-  const io = new IntersectionObserver((es)=>es.forEach((en)=>{
+  const near = new IntersectionObserver((es)=>es.forEach((en)=>{
     if(!en.isIntersecting) return;
-    io.unobserve(en.target);
-    load(en.target);
-    load(nextOf(en.target));
-  }), {rootMargin:"300px 0px"});
-  imgs.forEach(i=>io.observe(i));
+    near.unobserve(en.target);
+    pending(en.target, 3).forEach(load);
+  }), {rootMargin:"1600px 0px"});
+  document.querySelectorAll(".slider").forEach((sl)=>near.observe(sl));
+  /* Wer den Slider bedient, bekommt immer das nächste Bild schon vorher */
+  document.querySelectorAll(".slider .track").forEach((t)=>{
+    let last = -1;
+    t.addEventListener("scroll", ()=>{
+      const w = t.firstElementChild ? t.firstElementChild.getBoundingClientRect().width : 0;
+      if(!w) return;
+      const i = Math.round(t.scrollLeft / w);
+      if(i === last) return; last = i;
+      pending(t, 99).slice(0, 2).forEach(load);
+    }, {passive:true});
+  });
+  if(lean) return;
+  /* Stufe 2: alles Übrige im Hintergrund, drei Bilder gleichzeitig */
+  const warmAll = ()=>{
+    const sliders = Array.from(document.querySelectorAll(".slider"));
+    const vy = innerHeight / 2;
+    sliders.sort((x, y)=>{
+      const rx = x.getBoundingClientRect(), ry = y.getBoundingClientRect();
+      return Math.abs(rx.top + rx.height / 2 - vy) - Math.abs(ry.top + ry.height / 2 - vy);
+    });
+    const queue = sliders.flatMap((sl)=>Array.from(sl.querySelectorAll("img[data-src]")));
+    let running = 0;
+    const pump = ()=>{
+      while(running < 3 && queue.length){
+        const im = queue.shift();
+        if(!im.hasAttribute("data-src")) continue;
+        running++; load(im).then(()=>{ running--; pump(); });
+      }
+    };
+    pump();
+  };
+  const start = ()=>{ if("requestIdleCallback" in window) requestIdleCallback(warmAll, {timeout:2500}); else setTimeout(warmAll, 1200); };
+  if(document.readyState === "complete") start(); else addEventListener("load", start, {once:true});
 }
 function render(){
   const key = profileKey(), p = PROFILES[key];
