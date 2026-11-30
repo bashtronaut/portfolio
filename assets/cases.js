@@ -362,7 +362,6 @@ function openFocus(root, track, slides, from, trigger, stepFn){
     i2.src = im.currentSrc || full;
     if(full && i2.src !== full){ const p = new Image(); p.onload = ()=>{ i2.src = full; }; p.src = full; }
     f.appendChild(i2);
-    f.addEventListener("click", ()=>{ if(k !== idx) go(k); });
     fx.appendChild(f);
     return f;
   });
@@ -423,12 +422,43 @@ function openFocus(root, track, slides, from, trigger, stepFn){
     }
   }
   function onResize(){ M = fxMetrics(); fx.classList.add("rs"); layout(); place(); requestAnimationFrame(()=>fx.classList.remove("rs")); }
-  fx.addEventListener("pointerdown", (e)=>{ px = e.target.closest("button") ? null : e.clientX; });
-  fx.addEventListener("pointerup", (e)=>{
-    if(px === null) return;
-    const dx = e.clientX - px; px = null;
-    if(Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
-    else if(Math.abs(dx) < 6 && e.target === bg) close();
+  /* Ziehen mit Maus und Finger: Bilder folgen dem Zeiger, danach Einrasten. Klick ohne Ziehen auf freie Fläche schließt. */
+  let drag = null, dx = 0, moved = false, lastX = 0, lastT = 0, vel = 0;
+  const shift = (d)=>els.forEach((f, k)=>{ f.style.transform = "translate(" + (M.left + (k - idx) * (M.W + M.gap) + d) + "px," + M.top + "px)"; });
+  fx.addEventListener("pointerdown", (e)=>{
+    if(e.button > 0 || e.target.closest("button")) return;
+    drag = e.pointerId; dx = 0; moved = false; px = e.clientX; lastX = e.clientX; lastT = e.timeStamp; vel = 0;
+    try{ fx.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  fx.addEventListener("pointermove", (e)=>{
+    if(drag !== e.pointerId) return;
+    dx = e.clientX - px;
+    if(!moved && Math.abs(dx) > 6){ moved = true; fx.classList.add("dg"); }
+    if(!moved) return;
+    const dt = e.timeStamp - lastT; if(dt > 0){ vel = (e.clientX - lastX) / dt; lastX = e.clientX; lastT = e.timeStamp; }
+    let d = dx;
+    if((idx === 0 && d > 0) || (idx === items.length - 1 && d < 0)) d *= 0.3;
+    shift(d);
+  });
+  const end = (e, cancel)=>{
+    if(drag !== e.pointerId) return;
+    drag = null;
+    try{ fx.releasePointerCapture(e.pointerId); }catch(_){}
+    fx.classList.remove("dg");
+    if(moved){
+      const th = Math.min(120, M.W * 0.15);
+      if(!cancel && (Math.abs(dx) > th || Math.abs(vel) > 0.5)) go(idx + ((dx < 0 || vel < -0.5) ? 1 : -1));
+      place();
+      fx.dataset.moved = "1"; setTimeout(()=>{ delete fx.dataset.moved; }, 0);
+    }
+  };
+  fx.addEventListener("pointerup", (e)=>end(e, false));
+  fx.addEventListener("pointercancel", (e)=>end(e, true));
+  fx.addEventListener("click", (e)=>{
+    if(fx.dataset.moved || e.target.closest("button")) return;
+    const fig = e.target.closest(".fx-s");
+    if(fig){ const k = els.indexOf(fig); if(k !== idx) go(k); return; }
+    close();
   });
 
   /* Start: jedes Bild an seinem Slider-Platz, danach Übergang an den Fokus-Platz */
