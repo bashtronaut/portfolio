@@ -206,6 +206,7 @@ html{scrollbar-gutter:stable}
 .slider.is-focus .slide{visibility:hidden}
 .fx{position:fixed;inset:0;z-index:1000;touch-action:none;overscroll-behavior:contain}
 .fx{touch-action:pan-y;cursor:grab}.fx.dg{cursor:grabbing}.fx.dg .fx-s{transition:none!important}.fx button{cursor:pointer}.fx-s{-webkit-user-select:none;user-select:none}
+.note:empty{display:none}
 .slide img{transition:opacity .45s ease}.slide img.pend{opacity:0}
 .fx-bg{position:absolute;inset:0;background:rgba(255,255,255,.9);opacity:0;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:opacity .5s ease,backdrop-filter .5s ease,-webkit-backdrop-filter .5s ease}
 .fx.show .fx-bg{opacity:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}

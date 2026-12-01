@@ -4,7 +4,7 @@ const INTRO = [
   "Ich helfe Unternehmen, deren Produkte und Kundenwege im laufenden Betrieb besser werden müssen, dass Kunden ihr Ziel ohne Umweg erreichen und Teams ein Produkt gemeinsam tragen, durch Nutzerforschung, Tests mit echten Kunden und ein Design, das ich bis in die Umsetzung selbst mitliefere. Qualität, Diskretion und Weitblick stehen dabei immer an erster Stelle.",
   "18 Jahre als Head of UX und Customer Experience, bei Samsung, DHL und Mercedes-AMG, im Startup und im SaaS-Unternehmen. 42 Auszeichnungen.",
   "Ich suche meine nächste Herausforderung, in Führung oder als Senior-Rolle, und bin ab sofort verfügbar. Schreiben Sie mir an <a href=\"mailto:alex@sonoisy.de\">alex@sonoisy.de</a>."
-];const INTRO_NOTE = 'Red Dot Best of the Best 2018, Cristal Festival Grand Cristal 2017, Cresta Awards Gold 2020, New York Festivals Gold 2022. Alle auf der Seite <a href="/awards">Awards</a>.';
+];const INTRO_NOTE = "";
 
 /* ============ Daten: Cases ============
    images: Pfade unter /cases/<id>/ (jpg, webp oder mp4). Leer = grauer Platzhalter.
