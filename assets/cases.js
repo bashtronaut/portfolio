@@ -54,7 +54,7 @@ const CASES = {
     body:"Am Regal standen immer mehr Soundbars, erklärt über Datenblätter, die niemand versteht. Den Unterschied hört man. Dazu ist es laut, Kunden laufen weiter, die Aufmerksamkeit reicht für Sekunden. Nach der Auswertung von Durchlauf, Lautstärke und Aufmerksamkeit am Regal fiel die Entscheidung: Hören statt Lesen. Das Interface zeigt drei Informationen: welche Soundbar spielt, was sie unterscheidet, ein Tipp zum Wechseln. Film, Gaming und Sport bleiben beim Wechsel erhalten, damit Kunden denselben Moment auf verschiedenen Geräten hören. Ich habe das Projekt mit dem Umsetzungspartner und den Stakeholdern bei Samsung vom Konzept bis zum Roll-out geführt.",
     result:"Kunden wählen ein Szenario, tippen und hören den Unterschied sofort. Die Verweildauer liegt im Schnitt bei 4 Minuten. Samsung führt AURIS als Best Practice, die Shop! D-A-CH Awards 2025 zeichneten es mit Silber aus. Start in Österreich, danach Roll-out in weiteren europäischen Ländern.",
     metrics:[["4 Min.", "durchschnittliche Verweildauer"], ["Silber", "Shop! D-A-CH Awards 2025"], ["Österreich", "Start, dann Europa"]],
-    note:"Retail · Phygital · Interface · Head of UX / CX", images:shots("auris","01","02","03","04","05","06","07")},
+    note:"Retail · Phygital · Interface · Head of UX / CX", images:shots("auris","01","02","03","04","05","06","07","08")},
 
   dhl:{name:"DHL.com", client:"DHL International<br>Razorfish GmbH<br>2014–2016",
     lead1:"Über 220 Länder bauen ihre DHL-Website aus demselben System von Komponenten.",
@@ -514,8 +514,9 @@ function lazyImages(){
   const load = (img) => new Promise((done)=>{
     if(!img || !img.hasAttribute("data-src")){ done(); return; }
     const set = img.getAttribute("data-srcset");
-    img.classList.add("pend");
-    const fin = ()=>{ (img.decode ? img.decode() : Promise.resolve()).catch(()=>{}).then(()=>{ img.classList.remove("pend"); done(); }); };
+    const hasPh = img.hasAttribute("data-ph");
+    if(!hasPh) img.classList.add("pend");
+    const fin = ()=>{ (img.decode ? img.decode() : Promise.resolve()).catch(()=>{}).then(()=>{ img.classList.remove("pend"); img.removeAttribute("data-ph"); done(); }); };
     img.addEventListener("load", fin, {once:true});
     img.addEventListener("error", ()=>{ img.classList.remove("pend"); done(); }, {once:true});
     if(set) img.srcset = set;
@@ -523,13 +524,26 @@ function lazyImages(){
     img.removeAttribute("data-src"); img.removeAttribute("data-srcset");
   });
   const pending = (root, n)=>Array.from(root.querySelectorAll("img[data-src]")).slice(0, n);
+  /* Stufe 0: Mini-Vorschau (480 px, 4 bis 14 KB) für das erste Bild jedes Sliders, damit beim schnellen Scrollen nie eine leere Fläche steht */
+  const sliders = Array.from(document.querySelectorAll(".slider"));
+  sliders.forEach((sl)=>{
+    const im = sl.querySelector("img[data-src]");
+    if(!im || im.getAttribute("src")) return;
+    im.setAttribute("data-ph", "1");
+    im.fetchPriority = "high";
+    im.src = im.getAttribute("data-src").replace("-1600.webp", "-480.webp");
+  });
+  const nextSlider = (sl)=>{ const i = sliders.indexOf(sl); return i >= 0 ? sliders[i + 1] : null; };
   const nextOf = (img) => { const f = img.closest("figure"); const n = f && f.nextElementSibling; return n ? n.querySelector("img[data-src]") : null; };
   if(!("IntersectionObserver" in window)){ imgs.forEach(load); return; }
   const near = new IntersectionObserver((es)=>es.forEach((en)=>{
     if(!en.isIntersecting) return;
     near.unobserve(en.target);
     pending(en.target, 3).forEach(load);
-  }), {rootMargin:"1600px 0px"});
+    /* Kette: der nächste Slider bekommt seine ersten zwei Bilder gleich mit */
+    const nx = nextSlider(en.target);
+    if(nx) pending(nx, 2).forEach(load);
+  }), {rootMargin: Math.round(innerHeight * 2) + "px 0px"});
   document.querySelectorAll(".slider").forEach((sl)=>near.observe(sl));
   /* Wer den Slider bedient, bekommt immer das nächste Bild schon vorher */
   document.querySelectorAll(".slider .track").forEach((t)=>{
@@ -551,7 +565,11 @@ function lazyImages(){
       const rx = x.getBoundingClientRect(), ry = y.getBoundingClientRect();
       return Math.abs(rx.top + rx.height / 2 - vy) - Math.abs(ry.top + ry.height / 2 - vy);
     });
-    const queue = sliders.flatMap((sl)=>Array.from(sl.querySelectorAll("img[data-src]")));
+    /* Erst die ersten zwei Bilder jedes Sliders (zuerst die unterhalb des Bildschirms, dann die oberhalb), danach der Rest */
+    const below = sliders.filter((sl)=>sl.getBoundingClientRect().top >= -sl.offsetHeight / 2);
+    const ordered = below.concat(sliders.filter((sl)=>below.indexOf(sl) < 0));
+    const all = ordered.map((sl)=>Array.from(sl.querySelectorAll("img[data-src]")));
+    const queue = all.flatMap((l)=>l.slice(0, 2)).concat(all.flatMap((l)=>l.slice(2)));
     let running = 0;
     const pump = ()=>{
       while(running < 3 && queue.length){
@@ -564,6 +582,21 @@ function lazyImages(){
   };
   const start = ()=>{ if("requestIdleCallback" in window) requestIdleCallback(warmAll, {timeout:2500}); else setTimeout(warmAll, 1200); };
   if(document.readyState === "complete") start(); else addEventListener("load", start, {once:true});
+}
+/* Portrait im Weißraum: erscheint nur, solange die Maus auf der Headline-Schrift liegt, und folgt ihr leicht seitlich */
+function heroPic(){
+  const hero = document.querySelector(".hero"), h1 = $("h1"), pic = hero && hero.querySelector(".hero-pic");
+  if(!pic || !matchMedia("(hover:hover) and (min-width:900px)").matches) return;
+  const over = (e)=>{
+    const r = document.createRange(); r.selectNodeContents(h1);
+    return Array.from(r.getClientRects()).some((q)=>e.clientX >= q.left && e.clientX <= q.right && e.clientY >= q.top && e.clientY <= q.bottom);
+  };
+  h1.addEventListener("mousemove", (e)=>{
+    const on = over(e);
+    hero.classList.toggle("pic-on", on);
+    if(on){ const b = h1.getBoundingClientRect(); const x = (e.clientX - b.left) / Math.max(b.width, 1) - 0.5; pic.style.setProperty("--px", Math.round(x * -36) + "px"); }
+  }, {passive:true});
+  h1.addEventListener("mouseleave", ()=>{ hero.classList.remove("pic-on"); pic.style.setProperty("--px", "0px"); });
 }
 function render(){
   const key = profileKey(), p = PROFILES[key];
@@ -579,6 +612,7 @@ function render(){
   measure();
   document.querySelectorAll(".slider").forEach(initSlider);
   lazyImages();
+  heroPic();
 }
 render();
 window.addEventListener('resize', measure);
