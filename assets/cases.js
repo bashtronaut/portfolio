@@ -22,7 +22,7 @@ const CASES = {
     body:"Papier-Checklisten, Zeitarbeit, Sprachbarrieren und langsame Software liefen nebeneinander. Die Geschäftsführung sah Engpässe erst, wenn sie Geld kosteten. Zuerst habe ich mit Mechanikern und Management gesprochen. Daraus folgte die Entscheidung für ein Portal mit zwei Sichten: Live-Dashboards fürs Management, geführte Checklisten für die Werkstatt. Danach entstanden Wireframes und ein klickbarer Prototyp, bevor gebaut wurde. Ich habe das Portal in Figma gestaltet und mit KI schneller zu einem System ausgebaut. Bis zum Rollout an allen Standorten habe ich Hand in Hand mit der Entwicklung gearbeitet und die Umsetzung begleitet.",
     result:"Jedes Team sieht die Auslastung live, Aufträge laufen ohne Umwege, Fehler werden seltener. Die Geschäftsführung verschiebt Kapazitäten zwischen den Häusern. Rollout an allen 8 Standorten in 6 Monaten.",
     metrics:[["8", "Standorte"], ["6 Monate", "vom Papier zum Live-Cockpit"], ["2", "Plattformen: Web und iOS"]],
-    note:"Mittelstand · Head of UX / CX · Prozessdesign · KI-gestützt in Figma · Web und iOS", images:shots("reisacher","01","02","03","04","05","06","07","08")},
+    note:"Mittelstand · Head of UX / CX · Prozessdesign · KI-gestützt in Figma · Web und iOS", images:shots("reisacher","01","02","03","04","05","06","07","08","09","10")},
 
   ben:{name:"Ben App", client:"Ben App (eigenes Produkt)<br>Garage51 GmbH<br>seit 2024",
     lead1:"Wartende scannen einen QR-Code, gehen und werden per Push zurückgeholt. Ohne persönliche Daten und ohne Tracking.",
@@ -30,7 +30,7 @@ const CASES = {
     body:"Volle Wartezimmer, Sprachbarrieren und fehlende Übersicht kosteten Patienten Zeit und das Personal Ruhe. Wer Namen und Nummern erfasst, übernimmt Datenschutz-Pflichten. Nach mehr als 40 Gesprächen in Praxen und Krankenhäusern fiel die Entscheidung: Weglassen statt Erfassen. Der Wartende scannt einen QR-Code an der Anmeldung, geht und wird per Push zurückgeholt. Prototyp, MVP, App, Web-App, Website und Marke habe ich weitgehend allein umgesetzt, das Konzept gemeinsam mit den Gründern.",
     result:"Wartende warten dort, wo sie wollen, und kommen zurück, wenn sie dran sind. Es werden keine persönlichen Daten geteilt und nichts getrackt.",
     metrics:[["0", "persönliche Daten nötig"], ["40+", "User Interviews"], ["3", "Plattformen: App, Web-App, Website"]],
-    note:"SaaS · Produkt · Service Design · Behavioral Design", images:shots("ben","01","02","03","04","05","06","07","08","09")},
+    note:"SaaS · Produkt · Service Design · Behavioral Design", images:shots("ben","01","02","03","04","05","06","07","08","09","10")},
 
   ecommerce:{name:"Samsung E-Commerce", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2021–2024",
     lead1:"Samsung.de testet neue Patterns im Kaufweg und hält das Designsystem aktuell.",
@@ -38,7 +38,7 @@ const CASES = {
     body:"Tarifseite, Trade-in, Kampagnen und Buy-Prozess waren über Jahre nebeneinander gewachsen. Kunden wechselten zwischen Seiten, um Gerät, Tarif und Trade-in zusammenzubringen. Nach Analyse und A/B-Tests fiel die Entscheidung: eine Oberfläche statt vieler Seiten. Gerät und Tarif liegen im selben Ablauf, mit Rabatten, Bündeln, Cashback und Sondertarifen. Die Tarifseite wurde eine Vorlage, die andere Märkte übernehmen. Ich habe die Buy-Komponenten und das Designsystem in Figma gepflegt, die Favoriten-Komponente ohne Login über Cookies gebaut und für die Black-Friday-Plattform Launch-Events und Gamification-Module gestaltet. In Figma-Workshops habe ich rund 30 Samsung-Mitarbeiter, darunter Head-ofs und Direktoren, in den Kommentar-Workflow eingeführt.",
     result:"Samsung HQ erklärte die Tarifseite zum Best-Practice-Beispiel und zum Pilotprojekt dafür, wie UX den Verkauf von Services steigert (laut Cheil, April 2021). Black Weeks 2023, Gesamtkampagne laut Cheil: 20 % mehr Umsatz, 63,5 % höhere Conversion bei Spielern.",
     metrics:[["Best Practice", "laut Samsung HQ, Tarifseite"], ["30", "Samsung-Teilnehmer in Figma-Workshops"], ["+20 %", "Umsatz, Black Weeks 2023, Gesamtkampagne laut Cheil"]],
-    note:"E-Commerce · Designsystem · Funnel-Optimierung · A/B-Tests", images:shots("ecommerce","01","02","03","04","05","06","07","08")},
+    note:"E-Commerce · Designsystem · Funnel-Optimierung · A/B-Tests", images:shots("ecommerce","01","02","03","04","05","06","07","08","09")},
 
   cosmos:{name:"cosmos", client:"cosmos GmbH<br>Inhouse<br>2025",
     lead1:"Geschäftsführer sehen in cosmos, ob ihre Maßnahmen die Unternehmensziele erreichen.",
@@ -46,7 +46,7 @@ const CASES = {
     body:"Entscheider trafen Entscheidungen auf veralteten Zahlen und vagen Berichten. Bei cosmos arbeiteten UX und Entwicklung getrennt, Releases stauten sich, und die Produktidee war größer als der Ablauf, der sie lieferte. In Workshops zur Prozessoptimierung fiel die Entscheidung: ein Produktteam statt zwei Teams, mit Peer Groups, kurzen Feedback-Schleifen und früh geklärten technischen Engpässen. Auf diesem Ablauf habe ich die UX-Strategie für den Rebrand gesetzt und drei Bausteine gebaut: Onboarding, TargetLens und KPI Map. TargetLens führt Nutzer durch Zielgruppen, Werte und Kennzahlen, die KPI Map zeigt, was wirkt.",
     result:"Das Produktteam arbeitete nach vier Wochen in einem gemeinsamen Ablauf und lieferte schneller, mit weniger Reibung. Geschäftsführer ordnen Maßnahmen ihren Zielen zu und sehen, was wirkt. Im März ging die Beta mit Marken aus dem DACH-Raum live. Nutzer bewerten cosmos auf OMR mit 4,9 von 5.",
     metrics:[["2 → 1", "Teams zu einem Produktteam"], ["4 Wochen", "bis zum gemeinsamen Ablauf"], ["4,9 / 5", "Bewertung auf OMR"]],
-    note:"SaaS · Head of UX / CX · Teamaufbau · Rebrand", images:shots("cosmos","01","02","03","04","05")},
+    note:"SaaS · Head of UX / CX · Teamaufbau · Rebrand", images:shots("cosmos","01","02","03","04","05","06","07","08","09","10")},
 
   auris:{name:"AURIS", client:"Samsung Deutschland und Österreich<br>Cheil Germany GmbH<br>2023–2024",
     lead1:"Kunden wählen am Regal auf einem Tablet eine Soundbar, hören sie und wechseln mit einem Tipp. Im Schnitt bleiben sie 4 Minuten.",
@@ -54,7 +54,7 @@ const CASES = {
     body:"Am Regal standen immer mehr Soundbars, erklärt über Datenblätter, die niemand versteht. Den Unterschied hört man. Dazu ist es laut, Kunden laufen weiter, die Aufmerksamkeit reicht für Sekunden. Nach der Auswertung von Durchlauf, Lautstärke und Aufmerksamkeit am Regal fiel die Entscheidung: Hören statt Lesen. Das Interface zeigt drei Informationen: welche Soundbar spielt, was sie unterscheidet, ein Tipp zum Wechseln. Film, Gaming und Sport bleiben beim Wechsel erhalten, damit Kunden denselben Moment auf verschiedenen Geräten hören. Ich habe das Projekt mit dem Umsetzungspartner und den Stakeholdern bei Samsung vom Konzept bis zum Roll-out geführt.",
     result:"Kunden wählen ein Szenario, tippen und hören den Unterschied sofort. Die Verweildauer liegt im Schnitt bei 4 Minuten. Samsung führt AURIS als Best Practice, die Shop! D-A-CH Awards 2025 zeichneten es mit Silber aus. Start in Österreich, danach Roll-out in weiteren europäischen Ländern.",
     metrics:[["4 Min.", "durchschnittliche Verweildauer"], ["Silber", "Shop! D-A-CH Awards 2025"], ["Österreich", "Start, dann Europa"]],
-    note:"Retail · Phygital · Interface · Head of UX / CX", images:shots("auris","01","02","03","04","05","06")},
+    note:"Retail · Phygital · Interface · Head of UX / CX", images:shots("auris","01","02","03","04","05","06","07")},
 
   dhl:{name:"DHL.com", client:"DHL International<br>Razorfish GmbH<br>2014–2016",
     lead1:"Über 220 Länder bauen ihre DHL-Website aus demselben System von Komponenten.",
@@ -62,7 +62,7 @@ const CASES = {
     body:"DHL hatte über Jahre internationale Websites aufgebaut, jede etwas anders, jede mit eigenen Regeln. Das kostete Pflegeaufwand, und die Marke wirkte uneinheitlich. Die Entscheidung: ein System statt vieler Websites, streng genug für eine Marke und offen genug für lokale Inhalte. Ich habe das Grid entwickelt, Look and Feel und das Verhalten der Typografie gesteuert und die Komponenten über alle Breakpoints gebaut. Beispiel-Layouts und Klickdummys in InVision standen vor dem Roll-out, die Qualitätssicherung habe ich begleitet. Für die globale Kampagne 2015 habe ich die Website mit interaktiven Infografiken und eigenem Icon-Set gestaltet.",
     result:"Alle DHL-Gruppeneinheiten bauen auf dem System auf. Es wurde der Standard für DHL-Websites und senkte den Pflegeaufwand. Commarts Webpick 2015. Kennzahlen unterliegen einer Geheimhaltungsvereinbarung.",
     metrics:[["220+", "Länder und Gebiete"], ["1", "System für alle Gruppeneinheiten"], ["2015", "Commarts Webpick"]],
-    note:"Konzern · Design System · Website-System · Art Direction", images:shots("dhl","01","02","03","04","05")},
+    note:"Konzern · Design System · Website-System · Art Direction", images:shots("dhl","01","02","03","04","05","06","07")},
 
   games:{name:"Black Friday", client:"Samsung Europe<br>Cheil Germany GmbH<br>2022–2025",
     lead1:"Samsung macht aus Black Friday ein Spiel, in dem Kunden den Rabatt selbst verdienen.",
@@ -78,7 +78,7 @@ const CASES = {
     body:"Die Website wirkte veraltet. Die Community war ein Forum für eine Minderheit der Fahrer. Das Händlerportal hielt nicht mit, Customer Racing kam digital kaum vor, und jeder Markt hatte seinen eigenen Auftritt. An jeder Nahtstelle stand die Marke neu da, obwohl sich ein Fahrzeug im sechsstelligen Bereich über Vertrauen und Begeisterung verkauft. Wir entschieden uns für eine Marke statt für Kanäle: eine Plattform vom Inhalt bis zur Bestellanfrage und eine Community, in der Fahrer ihre Fahrzeuge zeigen. Ich analysierte alle Kanäle entlang der Customer Journey und präsentierte das dem Kunden. Danach habe ich Konfigurator, Storytelling je Fahrzeug, Community-Profile und das Bestellformular für GT3 und GT4 konzipiert und gestaltet. Junioren habe ich betreut, die Kundengespräche geführt.",
     result:"Fahrer konfigurieren ihr Fahrzeug, zeigen es in ihrem Profil und folgen anderen. Rennteams planen die Saison und stellen die Bestellanfrage online, danach meldet sich AMG zur Beratung.",
     metrics:[["1", "Markenwelt statt einzelner Kanäle"], ["GT3 und GT4", "Bestellanfrage online"], ["3", "Konfigurator, Community, Customer Racing"]],
-    note:"Premium-Marke · Creative Lead · Konfigurator und Bestellprozess", images:shots("amg","01","02","03","04","05","06","07","08")},
+    note:"Premium-Marke · Creative Lead · Konfigurator und Bestellprozess", images:shots("amg","01","02","03","04","05","06","07","08","09","10")},
 
   smartways:{name:"SmartWays", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2019–2023",
     lead1:"SmartWays plant den Außendienst für 8.000 Samsung-Verkaufsstellen und spart Wege, Zeit und CO<sub>2</sub>.",
