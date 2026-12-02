@@ -250,3 +250,6 @@ html{scrollbar-gutter:stable}
   .block.half.intro{margin-top:48px}
   .hero-pic{top:48px;right:10px;width:clamp(160px,12.2vw,176px)}
 }
+
+/* Schmales Tablet: lange Woerter im Label brauchen drei statt zwei Spalten */
+@media (min-width:700px) and (max-width:899px){ .wide-label{--label:1 / 4;--main:4 / 9} .wide-label .metrics{grid-template-columns:repeat(3,minmax(min-content,1fr));column-gap:16px} .wide-label .metric span{font-size:var(--fs-small)} }
