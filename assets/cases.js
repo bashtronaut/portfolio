@@ -26,10 +26,10 @@ const CASES = {
 
   ben:{name:"Ben App", client:"Ben App (eigenes Produkt)<br>Garage51 GmbH<br>seit 2024",
     lead1:"Wartende scannen einen QR-Code, gehen und werden per Push zurückgeholt. Ohne persönliche Daten und ohne Tracking.",
-    lead2:"Ich habe nach über 40 Interviews mit den Gründern das Konzept entwickelt und Prototyp, App, Web-App, Website und Marke weitgehend allein gebaut.",
-    body:"Volle Wartezimmer, Sprachbarrieren und fehlende Übersicht kosteten Patienten Zeit und das Personal Ruhe. Wer Namen und Nummern erfasst, übernimmt Datenschutz-Pflichten. Nach mehr als 40 Gesprächen in Praxen und Krankenhäusern fiel die Entscheidung: Weglassen statt Erfassen. Der Wartende scannt einen QR-Code an der Anmeldung, geht und wird per Push zurückgeholt. Prototyp, MVP, App, Web-App, Website und Marke habe ich weitgehend allein umgesetzt, das Konzept gemeinsam mit den Gründern.",
+    lead2:"Wir haben über 40 Interviews mit Klinikleitungen, Endkunden und Dienstleistern geführt. Mit den Gründern habe ich daraus das Konzept entwickelt und Prototyp, App, Web-App, Website und Marke weitgehend allein gebaut.",
+    body:"Volle Wartezimmer, Sprachbarrieren und fehlende Übersicht kosteten Patienten Zeit und das Personal Ruhe. Wer Namen und Nummern erfasst, übernimmt Datenschutz-Pflichten. In den Gesprächen in Praxen und Krankenhäusern fiel die Entscheidung: Weglassen statt Erfassen. Der Wartende scannt einen QR-Code an der Anmeldung, geht und wird per Push zurückgeholt. Prototyp, MVP, App, Web-App, Website und Marke habe ich weitgehend allein umgesetzt, das Konzept gemeinsam mit den Gründern.",
     result:"Wartende warten dort, wo sie wollen, und kommen zurück, wenn sie dran sind. Es werden keine persönlichen Daten geteilt und nichts getrackt.",
-    metrics:[["0", "persönliche Daten nötig"], ["40+", "User Interviews"], ["3", "Plattformen: App, Web-App, Website"]],
+    metrics:[["0", "persönliche Daten nötig"], ["40+", "Interviews mit Leitungen, Kunden, Dienstleistern"], ["3", "Plattformen: App, Web-App, Website"]],
     note:"SaaS · Produkt · Service Design · Behavioral Design", images:shots("ben","01","02","03","04","05","06","07","08","09","10")},
 
   ecommerce:{name:"Samsung E-Commerce", client:"Samsung Deutschland<br>Cheil Germany GmbH<br>2021–2024",
