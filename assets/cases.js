@@ -1,6 +1,6 @@
 /* ============ Daten: Über mich ============ */
 const INTRO = [
-  "Ich helfe Unternehmen, die nächste Generation ihrer Produkte zu gestalten: AI-native, kundenzentriert und mit einem klaren Grund, warum sie existieren sollten. Ich verbinde Business-Ziele, menschliche Bedürfnisse und technologische Möglichkeiten und arbeite hands-on mit Teams an Prototypen, Produkterlebnissen und Lösungen, die aus Ideen Realität machen.",
+  "Ich helfe Unternehmen, die nächste Generation ihrer Produkte zu gestalten: AI‑native, kundenzentriert und mit einem klaren Grund, warum sie existieren sollten. Ich verbinde Business-Ziele, menschliche Bedürfnisse und technologische Möglichkeiten und arbeite hands-on mit Teams an Prototypen, Produkterlebnissen und Lösungen, die aus Ideen Realität machen.",
   "Ich bin Designer, Creative Leader und lebenslanger Student des Designhandwerks. Seit 18 Jahren entwickle ich digitale Produkte und Markenerlebnisse. Auch heute lerne ich aktiv dazu und vertiefe mein Verständnis dafür, wie KI Produktentwicklung und Design verändert. Was mich antreibt: neugierig bleiben, mutig ausprobieren und Technologie in Fortschritt übersetzen, der Menschen wirklich nützt.",
   "Aktuell suche ich eine Führungs- oder Senior-Rolle, in der ich die Richtung mitgestalte und selbst anpacke. Ich bin ab sofort verfügbar.",
   '<span class="cta"><a class="btn" href="mailto:alex@sonoisy.de">Gespräch anfragen</a></span>'
