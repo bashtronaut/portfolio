@@ -260,3 +260,27 @@ html{scrollbar-gutter:stable}
 @media (min-width:700px) and (max-width:899px){ .metrics{grid-template-columns:repeat(3,minmax(min-content,1fr));column-gap:16px} }
 /* Schmales Tablet: lange Woerter im Label brauchen drei statt zwei Spalten */
 @media (min-width:700px) and (max-width:899px){ .wide-label{--label:1 / 4;--main:4 / 9} .wide-label .metrics{grid-template-columns:repeat(3,minmax(min-content,1fr));column-gap:16px} }
+
+/* ============ Award-Laufband: im Profil-Block unter dem Kontakt-Button, Textspalte ============ */
+.logos{--logo-gap:80px;--logo-h:64px;--logo-t:36s;--fade:64px;max-width:var(--measure);min-width:0;position:relative}
+.logos-view{display:flex;gap:var(--logo-gap);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
+.logos ul{display:flex;flex:0 0 auto;min-width:100%;justify-content:space-around;align-items:center;gap:var(--logo-gap);margin:0;padding:0;list-style:none;animation:logos-run var(--logo-t) linear infinite}
+.logos li{flex:0 0 auto;display:flex}
+.logos img{display:block;height:var(--logo-h);width:auto}
+@keyframes logos-run{to{transform:translate3d(calc(-100% - var(--logo-gap)),0,0)}}
+/* Keine Maus-Interaktion. Anhalten nur per Tastatur: Knopf erscheint erst bei Fokus (Tab) */
+.logos-view{pointer-events:none;-webkit-user-select:none;user-select:none}
+.logos.is-paused ul{animation-play-state:paused}
+.logos-toggle{display:flex;position:absolute;right:0;top:100%;opacity:0;pointer-events:none;width:32px;height:32px;padding:0;border:0;background:none;color:var(--grey);cursor:pointer;align-items:center;justify-content:center;border-radius:999px}
+.logos-toggle::before{content:"";box-sizing:content-box;width:3px;height:10px;border-left:2px solid;border-right:2px solid}
+.logos-toggle[aria-pressed="true"]::before{width:0;height:0;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent currentColor}
+.logos-toggle:focus-visible{opacity:1}
+@media (max-width:699px){.logos{--logo-gap:48px;--logo-h:48px;--logo-t:26s;--fade:20px}}
+@media (prefers-reduced-motion:reduce){
+  .logos-view{-webkit-mask-image:none;mask-image:none}
+  .logos ul{animation:none;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start;gap:24px var(--logo-gap)}
+  .logos ul[aria-hidden],.logos-toggle{display:none}
+}
+@media print{.logos{display:none!important}}

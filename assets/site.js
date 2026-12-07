@@ -30,3 +30,14 @@ const EMAIL = "alex@sonoisy.de";
 
 /* Adressleiste ohne .html anzeigen */
 (function(){try{var p=location.pathname,n=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(n!==p)history.replaceState(null,"",n+location.search+location.hash);}catch(e){}})();
+
+/* Award-Laufband anhalten und fortsetzen (WCAG 2.2.2) */
+(function(){
+  var box = document.querySelector(".logos"), b = box && box.querySelector(".logos-toggle");
+  if(!b) return;
+  b.addEventListener("click", function(){
+    var off = box.classList.toggle("is-paused");
+    b.setAttribute("aria-pressed", String(off));
+    b.setAttribute("aria-label", off ? "Laufband fortsetzen" : "Laufband anhalten");
+  });
+})();
