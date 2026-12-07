@@ -261,8 +261,10 @@ html{scrollbar-gutter:stable}
 /* Schmales Tablet: lange Woerter im Label brauchen drei statt zwei Spalten */
 @media (min-width:700px) and (max-width:899px){ .wide-label{--label:1 / 4;--main:4 / 9} .wide-label .metrics{grid-template-columns:repeat(3,minmax(min-content,1fr));column-gap:16px} }
 
-/* ============ Award-Laufband: im Profil-Block unter dem Kontakt-Button, Textspalte ============ */
-.logos{--logo-gap:80px;--logo-h:64px;--logo-t:36s;--fade:64px;max-width:var(--measure);min-width:0;position:relative}
+/* ============ Award-Laufband: im Profil-Block, volle Content-Breite, 80 px unter dem Kontakt-Button ============ */
+.logos{--logo-gap:80px;--logo-h:96px;--logo-t:36s;--fade:64px;grid-column:1 / -1;min-width:0;margin-top:calc(80px - var(--g));position:relative}
+.block.half.intro{padding-bottom:0}
+.intro + #cases > .block:first-child{margin-top:144px}
 .logos-view{display:flex;gap:var(--logo-gap);overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
   mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
@@ -277,7 +279,8 @@ html{scrollbar-gutter:stable}
 .logos-toggle::before{content:"";box-sizing:content-box;width:3px;height:10px;border-left:2px solid;border-right:2px solid}
 .logos-toggle[aria-pressed="true"]::before{width:0;height:0;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent currentColor}
 .logos-toggle:focus-visible{opacity:1}
-@media (max-width:699px){.logos{--logo-gap:48px;--logo-h:48px;--logo-t:26s;--fade:20px}}
+@media (max-width:699px){.logos{--logo-gap:48px;--logo-h:64px;--logo-t:26s;--fade:20px}
+  .intro + #cases > .block:first-child{margin-top:96px}}
 @media (prefers-reduced-motion:reduce){
   .logos-view{-webkit-mask-image:none;mask-image:none}
   .logos ul{animation:none;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start;gap:24px var(--logo-gap)}
