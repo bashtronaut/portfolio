@@ -1,6 +1,6 @@
 /* ============ Daten: Über mich ============ */
 const INTRO = [
-  "Hands-on Design Leader für KI-Innovation. Ich konzipiere digitale Produkte und Geschäftsmodelle und baue sie bis zum finalen Produkt, direkt im Unternehmen, Forward Deployed.",
+  "<span class="s"><span class="nw">Hands-on</span> Design&nbsp;Leader für <span class="nw">KI-Innovation</span>.</span> <span class="s">Ich&nbsp;konzipiere digitale Produkte und Geschäftsmodelle und baue sie bis zum finalen Produkt, direkt im&nbsp;Unternehmen, Forward&nbsp;Deployed.</span>",
   '<span class="cta"><a class="btn" href="mailto:alex@sonoisy.de">Gespräch anfragen</a></span>'
 ];const INTRO_NOTE = "";
 
