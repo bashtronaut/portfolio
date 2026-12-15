@@ -1,6 +1,6 @@
 /* ============ Daten: Über mich ============ */
 const INTRO = [
-  "Ich helfe Unternehmen, die nächste Generation ihrer Produkte zu gestalten. Seit 18 Jahren für Samsung, DHL, Mercedes-AMG und Mittelständler, vom ersten Gespräch mit den Nutzern bis zum Prototyp, den ich selbst baue. KI gehört fest zu meinem Prozess, und ich lerne täglich dazu, wie sie Produktentwicklung verändert.",
+  "Ich gestalte digitale Produkte und baue die Prototypen selbst: seit 18 Jahren für Samsung, DHL und Mercedes-AMG. Für Unternehmen, die ihr nächstes Produkt mit KI bauen.",
   '<span class="cta"><a class="btn" href="mailto:alex@sonoisy.de">Gespräch anfragen</a></span>'
 ];const INTRO_NOTE = "";
 
