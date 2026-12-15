@@ -1,6 +1,6 @@
 /* ============ Daten: Über mich ============ */
 const INTRO = [
-  "Design Leader und Innovationspartner für Unternehmen im Wandel. Ich denke Geschäftsmodell, Prozess und Marke zusammen und setze KI gezielt ein, vom ersten Prototyp bis zum fertigen Produkt. 18 Jahre, u.&nbsp;a. für Samsung, DHL und Mercedes-AMG.",
+  "Hands-on Design Leader für KI-Innovation. Ich konzipiere digitale Produkte und Geschäftsmodelle und baue sie bis zum finalen Produkt, direkt im Unternehmen, Forward Deployed. 18 Jahre für Samsung, DHL und Mercedes-AMG.",
   '<span class="cta"><a class="btn" href="mailto:alex@sonoisy.de">Gespräch anfragen</a></span>'
 ];const INTRO_NOTE = "";
 
