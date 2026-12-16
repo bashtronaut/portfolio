@@ -1,6 +1,6 @@
 /* ============ Daten: Über mich ============ */
 const INTRO = [
-  "<span class="s"><span class="nw">Hands-on</span> Design&nbsp;Leader für <span class="nw">KI-Innovation</span>.</span> <span class="s">Ich&nbsp;konzipiere digitale Produkte und Geschäftsmodelle und baue sie bis zum finalen Produkt, direkt im&nbsp;Unternehmen, Forward&nbsp;Deployed.</span>",
+  "<span class=\"s\"><span class=\"nw\">Hands-on</span> Design&nbsp;Leader für <span class=\"nw\">KI-Innovation</span>.</span> <span class=\"s\">Ich&nbsp;konzipiere digitale Produkte und Geschäftsmodelle und baue sie bis zum finalen Produkt, direkt im&nbsp;Unternehmen, Forward&nbsp;Deployed.</span>",
   '<span class="cta"><a class="btn" href="mailto:alex@sonoisy.de">Gespräch anfragen</a></span>'
 ];const INTRO_NOTE = "";
 
@@ -508,17 +508,31 @@ function measure(){
 function lazyImages(){
   const imgs = Array.from(document.querySelectorAll("img[data-src]"));
   const conn = navigator.connection || {};
-  const lean = !!conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || "");
+  const lean = !!conn.saveData || /(^|-)(2g|3g)$/.test(conn.effectiveType || "") || matchMedia("(hover:none)").matches || matchMedia("(max-width:699px)").matches;
+  /* Ausfallsicher: jedes Bild gibt nach spätestens 10 s auf, decode() darf höchstens 1,5 s dauern (Safari lässt es manchmal ewig hängen), bei Ladefehler gibt es einen zweiten Versuch ohne srcset */
   const load = (img) => new Promise((done)=>{
     if(!img || !img.hasAttribute("data-src")){ done(); return; }
     const set = img.getAttribute("data-srcset");
+    const full = img.getAttribute("data-src");
     const hasPh = img.hasAttribute("data-ph");
     if(!hasPh) img.classList.add("pend");
-    const fin = ()=>{ (img.decode ? img.decode() : Promise.resolve()).catch(()=>{}).then(()=>{ img.classList.remove("pend"); img.removeAttribute("data-ph"); done(); }); };
+    let ended = false, retried = false;
+    const end = ()=>{ if(ended) return; ended = true; clearTimeout(hard); img.classList.remove("pend"); img.removeAttribute("data-ph"); done(); };
+    const hard = setTimeout(end, 10000);
+    const fin = ()=>{
+      const t = setTimeout(end, 1500);
+      (img.decode ? img.decode() : Promise.resolve()).catch(()=>{}).then(()=>{ clearTimeout(t); end(); });
+    };
     img.addEventListener("load", fin, {once:true});
-    img.addEventListener("error", ()=>{ img.classList.remove("pend"); done(); }, {once:true});
+    const fail = ()=>{
+      if(retried){ end(); return; }
+      retried = true; img.removeAttribute("srcset"); img.removeAttribute("sizes");
+      img.addEventListener("error", fail, {once:true});
+      img.src = full + (full.indexOf("?") < 0 ? "?r=1" : "&r=1");
+    };
+    img.addEventListener("error", fail, {once:true});
     if(set) img.srcset = set;
-    img.src = img.getAttribute("data-src");
+    img.src = full;
     img.removeAttribute("data-src"); img.removeAttribute("data-srcset");
   });
   const pending = (root, n)=>Array.from(root.querySelectorAll("img[data-src]")).slice(0, n);
@@ -608,9 +622,9 @@ function render(){
   $("intro-note").innerHTML = INTRO_NOTE;
   $("cases").innerHTML = listHTML(p.cases);
   measure();
-  document.querySelectorAll(".slider").forEach(initSlider);
-  lazyImages();
-  heroPic();
+  document.querySelectorAll(".slider").forEach((sl)=>{ try{ initSlider(sl); }catch(e){ if(window.console) console.error(e); } });
+  try{ lazyImages(); }catch(e){ if(window.console) console.error(e); document.querySelectorAll("img[data-src]").forEach((im)=>{ const ss=im.getAttribute("data-srcset"); if(ss) im.srcset=ss; im.src=im.getAttribute("data-src"); im.removeAttribute("data-src"); im.removeAttribute("data-srcset"); }); }
+  try{ heroPic(); }catch(e){ if(window.console) console.error(e); }
 }
 render();
 window.addEventListener('resize', measure);
